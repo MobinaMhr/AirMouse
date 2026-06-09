@@ -96,9 +96,7 @@ class MainActivity : ComponentActivity(), SensorEventListener {
 
                         Button(
                             onClick = {
-                                bias.x = lastPoint.x
-                                bias.y = lastPoint.y
-                                bias.z = lastPoint.z
+                                bias = lastPoint.copy()
                                 calibrationText =
                                     "Calibration set:\nBiasX=$bias.x\nBiasY=${bias.y}\nBiasZ=${bias.z}"
                             }
