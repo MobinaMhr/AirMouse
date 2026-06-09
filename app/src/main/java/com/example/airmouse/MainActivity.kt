@@ -152,15 +152,13 @@ class MainActivity : ComponentActivity(), SensorEventListener {
             lastPoint.y = event.values[1]
             lastPoint.z = event.values[2]
 
-            val correctedX = lastPoint.x - bias.x
-            val correctedY = lastPoint.y - bias.y
-            val correctedZ = lastPoint.z - bias.z
+            val corrected = lastPoint - bias
 
             gyroText =
-                "Gyroscope corrected:\nX=$correctedX\nY=$correctedY\nZ=$correctedZ"
+                "Gyroscope corrected:\nX=${corrected.x}\nY=${corrected.y}\nZ=${corrected.z}"
 
-            smoothZ = smoothingFactor * correctedZ + (1 - smoothingFactor) * smoothZ
-            smoothX = smoothingFactor * correctedX + (1 - smoothingFactor) * smoothX
+            smoothZ = smoothingFactor * corrected.z + (1 - smoothingFactor) * smoothZ
+            smoothX = smoothingFactor * corrected.x + (1 - smoothingFactor) * smoothX
 
             if (abs(smoothZ) > strongDeadZone) {
                 cursorX += smoothZ * sensitivity
@@ -182,8 +180,8 @@ class MainActivity : ComponentActivity(), SensorEventListener {
 //                sendUdp("MOVE_Y:$correctedX")
 //            }
 
-            detectClick(correctedY)
-            detectScroll(correctedY)
+            detectClick(corrected.y)
+            detectScroll(corrected.y)
         }
     }
     private fun sendUdp(message: String) {
