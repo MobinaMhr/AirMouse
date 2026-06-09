@@ -100,9 +100,9 @@ class MainActivity : ComponentActivity(), SensorEventListener {
 
                         Button(
                             onClick = {
-                                biasX = lastX
-                                biasY = lastY
-                                biasZ = lastZ
+                                biasX = lastPoint.x
+                                biasY = lastPoint.y
+                                biasZ = lastPoint.z
                                 calibrationText =
                                     "Calibration set:\nBiasX=$biasX\nBiasY=$biasY\nBiasZ=$biasZ"
                             }
@@ -152,13 +152,13 @@ class MainActivity : ComponentActivity(), SensorEventListener {
         if (event == null) return
 
         if (event.sensor.type == Sensor.TYPE_GYROSCOPE) {
-            lastX = event.values[0]
-            lastY = event.values[1]
-            lastZ = event.values[2]
+            lastPoint.x = event.values[0]
+            lastPoint.y = event.values[1]
+            lastPoint.z = event.values[2]
 
-            val correctedX = lastX - biasX
-            val correctedY = lastY - biasY
-            val correctedZ = lastZ - biasZ
+            val correctedX = lastPoint.x - biasX
+            val correctedY = lastPoint.y - biasY
+            val correctedZ = lastPoint.z - biasZ
 
             gyroText =
                 "Gyroscope corrected:\nX=$correctedX\nY=$correctedY\nZ=$correctedZ"
