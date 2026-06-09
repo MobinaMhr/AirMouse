@@ -31,7 +31,7 @@ class MainActivity : ComponentActivity(), SensorEventListener {
     private var smoothX = 0f
     private var smoothZ = 0f
 
-//    private val smoothingFactor = 0.2f
+    private val smoothingFactor = 0.2f
 //     private val smoothingFactor = 0.35f
      private val strongDeadZone = 0.12f
 //    private val strongDeadZone = 0.08f
@@ -52,13 +52,9 @@ class MainActivity : ComponentActivity(), SensorEventListener {
     private var clickText by mutableStateOf("Click: not detected")
     private var scrollText by mutableStateOf("Scroll: none")
 
-    private var biasX = 0f
-    private var biasY = 0f
-    private var biasZ = 0f
+    private var bias = Point();
 
-    private var lastX = 0f
-    private var lastY = 0f
-    private var lastZ = 0f
+    private var lastPoint = Point();
 
     private var lastClickTime = 0L
     private var lastScrollTime = 0L
@@ -100,11 +96,11 @@ class MainActivity : ComponentActivity(), SensorEventListener {
 
                         Button(
                             onClick = {
-                                biasX = lastPoint.x
-                                biasY = lastPoint.y
-                                biasZ = lastPoint.z
+                                bias.x = lastPoint.x
+                                bias.y = lastPoint.y
+                                bias.z = lastPoint.z
                                 calibrationText =
-                                    "Calibration set:\nBiasX=$biasX\nBiasY=$biasY\nBiasZ=$biasZ"
+                                    "Calibration set:\nBiasX=$bias.x\nBiasY=${bias.y}\nBiasZ=${bias.z}"
                             }
                         ) {
                             Text("Calibrate")
@@ -156,9 +152,9 @@ class MainActivity : ComponentActivity(), SensorEventListener {
             lastPoint.y = event.values[1]
             lastPoint.z = event.values[2]
 
-            val correctedX = lastPoint.x - biasX
-            val correctedY = lastPoint.y - biasY
-            val correctedZ = lastPoint.z - biasZ
+            val correctedX = lastPoint.x - bias.x
+            val correctedY = lastPoint.y - bias.y
+            val correctedZ = lastPoint.z - bias.z
 
             gyroText =
                 "Gyroscope corrected:\nX=$correctedX\nY=$correctedY\nZ=$correctedZ"
