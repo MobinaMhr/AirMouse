@@ -79,49 +79,7 @@ class MainActivity : ComponentActivity(), SensorEventListener {
         enableEdgeToEdge()
         setContent {
             AirMouseTheme {
-                Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-                    Column(
-                        modifier = Modifier
-                            .padding(innerPadding)
-                            .padding(16.dp)
-                            .fillMaxSize()
-                    ) {
-                        Text("AirMouse Cursor + Click + Scroll Test")
-                        Text(gyroText)
-                        Text(calibrationText)
-                        Text(clickText)
-                        Text(scrollText)
-
-                        Spacer(modifier = Modifier.height(8.dp))
-
-                        Button(
-                            onClick = {
-                                bias = lastPoint.copy()
-                                calibrationText =
-                                    "Calibration set:\nBiasX=$bias.x\nBiasY=${bias.y}\nBiasZ=${bias.z}"
-                            }
-                        ) {
-                            Text("Calibrate")
-                        }
-
-                        Spacer(modifier = Modifier.height(16.dp))
-
-                        Canvas(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .weight(1f)
-                        ) {
-                            cursorX = cursorX.coerceIn(0f, size.width)
-                            cursorY = cursorY.coerceIn(0f, size.height)
-
-                            drawCircle(
-                                color = Color.Red,
-                                radius = 18f,
-                                center = Offset(cursorX, cursorY)
-                            )
-                        }
-                    }
-                }
+                AirMouseScreen(280f, 280f)
             }
         }
     }
