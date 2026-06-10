@@ -52,6 +52,10 @@ fun AirMouseScreen(
                 
                 Button({println("Button clicked")}, "CALIBRATE", Color(0xFF2196F3))
             }
+
+            Spacer(Modifier.height(25.dp))
+
+            DebugPanel()
         }
     }
 }
