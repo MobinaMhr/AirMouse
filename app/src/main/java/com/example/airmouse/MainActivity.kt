@@ -13,16 +13,8 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
-import androidx.compose.foundation.Canvas
-import androidx.compose.foundation.layout.*
-import androidx.compose.material3.Button
-import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Text
 import androidx.compose.runtime.*
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.unit.dp
+import com.example.airmouse.ui.components.AirMouseScreen
 import com.example.airmouse.ui.theme.AirMouseTheme
 import kotlin.math.abs
 
@@ -79,7 +71,7 @@ class MainActivity : ComponentActivity(), SensorEventListener {
         enableEdgeToEdge()
         setContent {
             AirMouseTheme {
-                AirMouseScreen(280f, 280f)
+                AirMouseScreen(cursorX, cursorY)
             }
         }
     }
@@ -125,16 +117,6 @@ class MainActivity : ComponentActivity(), SensorEventListener {
                 cursorY -= smoothX * sensitivity
                 sendUdp("MOVE_Y:$smoothX")
             }
-
-//            if (abs(correctedZ) > deadZone) {
-//                cursorX += correctedZ * sensitivity
-//                sendUdp("MOVE_X:$correctedZ")
-//            }
-//
-//            if (abs(correctedX) > deadZone) {
-//                cursorY += correctedX * sensitivity
-//                sendUdp("MOVE_Y:$correctedX")
-//            }
 
             detectClick(corrected.y)
             detectScroll(corrected.y)
