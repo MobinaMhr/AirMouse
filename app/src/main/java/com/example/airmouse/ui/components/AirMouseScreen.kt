@@ -29,9 +29,14 @@ fun AirMouseScreen(
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
             Header()
+            
             Spacer(Modifier.height(40.dp))
 
             CursorBox(cursorX, cursorY)
+
+            Spacer(Modifier.height(25.dp))
+            
+            ClickStatusBadge(false)
         }
     }
 }
