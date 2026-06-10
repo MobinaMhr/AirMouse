@@ -159,12 +159,12 @@ class MainActivity : ComponentActivity(), SensorEventListener {
             smoothX = smoothingFactor * corrected.x + (1 - smoothingFactor) * smoothX
 
             if (abs(smoothZ) > strongDeadZone) {
-                cursorX += smoothZ * sensitivity
+                cursorX -= smoothZ * sensitivity
                 sendUdp("MOVE_X:$smoothZ")
             }
 
             if (abs(smoothX) > strongDeadZone) {
-                cursorY += smoothX * sensitivity
+                cursorY -= smoothX * sensitivity
                 sendUdp("MOVE_Y:$smoothX")
             }
 
