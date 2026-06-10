@@ -46,7 +46,7 @@ class MainActivity : ComponentActivity(), SensorEventListener {
 
     private var bias = Point();
 
-    private var lastPoint = Point();
+    private var gyroscopeOutput = Point();
 
     private var lastClickTime = 0L
     private var lastScrollTime = 0L
@@ -96,11 +96,11 @@ class MainActivity : ComponentActivity(), SensorEventListener {
         if (event == null) return
 
         if (event.sensor.type == Sensor.TYPE_GYROSCOPE) {
-            lastPoint.x = event.values[0]
-            lastPoint.y = event.values[1]
-            lastPoint.z = event.values[2]
+            gyroscopeOutput.x = event.values[0]
+            gyroscopeOutput.y = event.values[1]
+            gyroscopeOutput.z = event.values[2]
 
-            val corrected = lastPoint - bias
+            val corrected = gyroscopeOutput - bias
 
             gyroText =
                 "Gyroscope corrected:\nX=${corrected.x}\nY=${corrected.y}\nZ=${corrected.z}"
