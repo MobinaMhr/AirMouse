@@ -28,6 +28,7 @@ fun AirMouseScreen(
             modifier = Modifier.fillMaxSize(),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
+            Header()
             Spacer(Modifier.height(40.dp))
 
             CursorBox(cursorX, cursorY)
