@@ -10,13 +10,14 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
+import com.example.airmouse.ui.theme.BackgroundColor
 
 @Composable
 fun DebugPanel() {
     Column(
         modifier = Modifier
             .fillMaxWidth()
-            .background(Color(0xFF101010), RoundedCornerShape(4.dp))
+            .background(BackgroundColor, RoundedCornerShape(4.dp))
             .padding(16.dp)
     ) {
         Text(text = "some text", color = Color.Gray)

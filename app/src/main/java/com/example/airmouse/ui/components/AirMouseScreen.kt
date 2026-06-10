@@ -16,6 +16,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
+import com.example.airmouse.ui.theme.PrimaryColor
+import com.example.airmouse.ui.theme.SecondaryColor
 
 @Composable
 fun AirMouseScreen(
@@ -48,9 +50,9 @@ fun AirMouseScreen(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.SpaceBetween
             ) {
-                Button({println("Button clicked")}, "START MOUSE", Color(0xFF4CAF50))
+                Button({println("Button clicked")}, "START MOUSE", PrimaryColor)
                 
-                Button({println("Button clicked")}, "CALIBRATE", Color(0xFF2196F3))
+                Button({println("Button clicked")}, "CALIBRATE", SecondaryColor)
             }
 
             Spacer(Modifier.height(25.dp))

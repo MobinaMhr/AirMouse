@@ -10,15 +10,16 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
+import com.example.airmouse.ui.theme.BackgroundColor
+import com.example.airmouse.ui.theme.PrimaryColor
 
 @Composable
 fun CursorBox(cursorX: Float, cursorY: Float) {
     Box(
         modifier = Modifier
             .size(280.dp)
-            .background(Color(0xFF1B1B1B), RoundedCornerShape(4.dp))
+            .background(BackgroundColor, RoundedCornerShape(4.dp))
     ) {
         Canvas(modifier = Modifier.fillMaxSize()) {
             val width = 30f
@@ -28,7 +29,7 @@ fun CursorBox(cursorX: Float, cursorY: Float) {
             val y = cursorY.coerceIn(0f, size.height - height)
 
             drawRect(
-                color = Color(0xFF00F5A0),
+                color = PrimaryColor,
                 topLeft = Offset(x , y),
                 size = Size(width, height)
             )
