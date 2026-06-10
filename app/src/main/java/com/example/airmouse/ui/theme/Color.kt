@@ -4,7 +4,7 @@ import androidx.compose.ui.graphics.Color
 
 val PrimaryColor = Color(0xFF4CAF50)
 val SecondaryColor = Color(0xFF2196F3)
-val BackgroundColor = Color(0xFF101010)
+val BackgroundColor = Color(0xFF1A1A1A)
 val Purple80 = Color(0xFFD0BCFF)
 val PurpleGrey80 = Color(0xFFCCC2DC)
 val Pink80 = Color(0xFFEFB8C8)
