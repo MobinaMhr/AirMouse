@@ -149,40 +149,34 @@ class MainActivity : ComponentActivity(), SensorEventListener {
         lastTimestamp = timestamp
 
         thetaA.x = atan2(a.y, a.z)
-
-        thetaA.y = atan2(
-            -a.x,
-            sqrt(a.y * a.y + a.z * a.z)
-        )
+        thetaA.y = atan2(-a.x,sqrt(a.y * a.y + a.z * a.z))
 
         val bx =
             m.x * cos(thetaA.x) +
-                    m.y * sin(thetaA.x) * sin(thetaA.y) +
-                    m.z * sin(thetaA.x) * cos(thetaA.y)
+            m.y * sin(thetaA.x) * sin(thetaA.y) +
+            m.z * sin(thetaA.x) * cos(thetaA.y)
 
         val by =
             m.y * cos(thetaA.y) -
-                    m.z * sin(thetaA.y)
+            m.z * sin(thetaA.y)
 
         thetaA.z = atan2(-by, bx)
 
         thetaW.x += g.x * dt
-
         thetaW.y += g.y * dt
-
         thetaW.z += g.z * dt
 
         theta.x =
             alpha * thetaW.x +
-                    (1f - alpha) * thetaA.x
+            (1f - alpha) * thetaA.x
 
         theta.y =
             alpha * thetaW.y +
-                    (1f - alpha) * thetaA.y
+            (1f - alpha) * thetaA.y
 
         theta.z =
             alpha * thetaW.z +
-                    (1f - alpha) * thetaA.z
+            (1f - alpha) * thetaA.z
     }
 
     private var previousYaw = 0f
