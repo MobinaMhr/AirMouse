@@ -10,6 +10,7 @@ import android.hardware.SensorEvent
 import android.hardware.SensorEventListener
 import android.hardware.SensorManager
 import android.os.Bundle
+import android.util.Log
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
@@ -17,6 +18,10 @@ import androidx.compose.runtime.*
 import com.example.airmouse.ui.components.AirMouseScreen
 import com.example.airmouse.ui.theme.AirMouseTheme
 import kotlin.math.abs
+import kotlin.math.atan2
+import kotlin.math.cos
+import kotlin.math.sin
+import kotlin.math.sqrt
 
 class MainActivity : ComponentActivity(), SensorEventListener {
 
@@ -54,7 +59,7 @@ class MainActivity : ComponentActivity(), SensorEventListener {
     private var lastClickTime = 0L
     private var lastScrollTime = 0L
 
-    private val sensitivity = 40f
+    private val sensitivity = 100f
     private val deadZone = 0.03f
 
     private val clickThreshold = 3.0f
@@ -119,35 +124,121 @@ class MainActivity : ComponentActivity(), SensorEventListener {
         sensorManager.unregisterListener(this)
     }
 
+
+    private val alpha = 0.98f
+
+    private var lastTimestamp = 0L
+
+    private var ax = 0f;
+    private var ay = 0f;
+    private var az = 0f;
+    private var gx = 0f;
+    private var gy = 0f;
+    private var gz = 0f;
+    private var mx = 0f;
+    private var my = 0f;
+    private var mz = 0f;
+
+    private var thetax = 0f;
+    private var thetay = 0f;
+    private var thetaz = 0f;
+
+    private var thetawx = 0f;
+    private var thetawy = 0f;
+    private var thetawz = 0f;
+
+    private var finalx = 0f;
+    private var finaly = 0f;
+    private var finalz = 0f;
+
+    private fun updateComplementary(timestamp: Long) {
+
+        val dt = if (lastTimestamp == 0L) {
+            0.01f
+        } else {
+            (timestamp - lastTimestamp) * 1e-9f
+        }
+
+        lastTimestamp = timestamp
+
+        thetax = atan2(ay, az)
+
+        thetay = atan2(
+            -ax,
+            sqrt(ay * ay + az * az)
+        )
+
+        val bx =
+            mx * cos(thetax) +
+                    my * sin(thetax) * sin(thetay) +
+                    mz * sin(thetax) * cos(thetay)
+
+        val by =
+            my * cos(thetay) -
+                    mz * sin(thetay)
+
+        thetaz = atan2(-by, bx)
+
+        thetawx = thetawx + gx * dt
+
+        thetawy = thetawy + gy * dt
+
+        thetawz = thetawz + gz * dt
+
+        finalx =
+            alpha * thetawx +
+                    (1f - alpha) * thetax
+
+        finaly =
+            alpha * thetawy +
+                    (1f - alpha) * thetay
+
+        finalz =
+            alpha * thetawz +
+                    (1f - alpha) * thetaz
+    }
+
+    private var previousYaw = 0f
+    private var previousPitch = 0f
+
     override fun onSensorChanged(event: SensorEvent?) {
         if (event == null) return
 
-        if (event.sensor.type == Sensor.TYPE_GYROSCOPE) {
-            gyroscopeOutput.x = event.values[0]
-            gyroscopeOutput.y = event.values[1]
-            gyroscopeOutput.z = event.values[2]
+        when (event.sensor.type) {
 
-            val corrected = gyroscopeOutput - bias
-
-            gyroText =
-                "Gyroscope corrected:\nX=${corrected.x}\nY=${corrected.y}\nZ=${corrected.z}"
-
-            smoothZ = smoothingFactor * corrected.z + (1 - smoothingFactor) * smoothZ
-            smoothX = smoothingFactor * corrected.x + (1 - smoothingFactor) * smoothX
-
-            if (abs(smoothZ) > strongDeadZone) {
-                cursorX -= smoothZ * sensitivity
-                sendUdp("MOVE_X:$smoothZ")
+            Sensor.TYPE_ACCELEROMETER -> {
+                ax = event.values[0]
+                ay = event.values[1]
+                az = event.values[2]
             }
 
-            if (abs(smoothX) > strongDeadZone) {
-                cursorY -= smoothX * sensitivity
-                sendUdp("MOVE_Y:$smoothX")
+            Sensor.TYPE_GYROSCOPE -> {
+                gx = event.values[0]
+                gy = event.values[1]
+                gz = event.values[2]
             }
 
-            detectClick(corrected.y)
-            detectScroll(corrected.y)
+            Sensor.TYPE_MAGNETIC_FIELD -> {
+                mx = event.values[0]
+                my = event.values[1]
+                mz = event.values[2]
+            }
         }
+
+        updateComplementary(event.timestamp)
+
+        val deltaYaw =
+            finalx - previousYaw
+
+        val deltaPitch =
+            finalz - previousPitch
+
+        previousYaw = finalx
+        previousPitch = finalz
+
+        cursorX -= deltaPitch * sensitivity
+        cursorY -= deltaYaw * sensitivity
+
     }
     private fun sendUdp(message: String) {
         thread {
