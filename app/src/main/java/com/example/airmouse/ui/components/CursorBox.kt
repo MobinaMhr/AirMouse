@@ -22,11 +22,17 @@ fun CursorBox(cursorX: Float, cursorY: Float) {
             .background(BackgroundColor, RoundedCornerShape(4.dp))
     ) {
         Canvas(modifier = Modifier.fillMaxSize()) {
-            val width = 30f
-            val height = 30f
+            val width = 50f
+            val height = 50f
 
-            val x = cursorX.coerceIn(0f, size.width - width)
-            val y = cursorY.coerceIn(0f, size.height - height)
+            val coveredWidth = size.width - width
+            val coveredHeight = size.height - height
+
+            val offsetX = coveredWidth / 2
+            val offsetY =  coveredHeight / 2
+
+            val x = cursorX.coerceIn(-offsetX, offsetX) + offsetX
+            val y = cursorY.coerceIn(-offsetY, offsetY) + offsetY
 
             drawRect(
                 color = PrimaryColor,

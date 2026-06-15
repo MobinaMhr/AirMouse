@@ -10,7 +10,6 @@ import android.hardware.SensorEvent
 import android.hardware.SensorEventListener
 import android.hardware.SensorManager
 import android.os.Bundle
-import android.util.Log
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
@@ -45,8 +44,8 @@ class MainActivity : ComponentActivity(), SensorEventListener {
     private var magnetometer: Sensor? = null
 
 
-    private var cursorX by mutableStateOf(500f)
-    private var cursorY by mutableStateOf(500f)
+    private var cursorX by mutableStateOf(0f)
+    private var cursorY by mutableStateOf(0f)
 
     private var gyroText by mutableStateOf("Gyroscope: waiting...")
     private var calibrationText by mutableStateOf("Calibration: not set")
@@ -60,7 +59,7 @@ class MainActivity : ComponentActivity(), SensorEventListener {
     private var lastClickTime = 0L
     private var lastScrollTime = 0L
 
-    private val sensitivity = 100f
+    private val sensitivity = 400f
     private val deadZone = 0.03f
 
     private val clickThreshold = 3.0f
