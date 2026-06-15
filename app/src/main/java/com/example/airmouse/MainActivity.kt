@@ -164,17 +164,7 @@ class MainActivity : ComponentActivity(), SensorEventListener {
 
         thetaW += g * dt
 
-        theta.x =
-            alpha * thetaW.x +
-            (1f - alpha) * thetaA.x
-
-        theta.y =
-            alpha * thetaW.y +
-            (1f - alpha) * thetaA.y
-
-        theta.z =
-            alpha * thetaW.z +
-            (1f - alpha) * thetaA.z
+        theta = thetaW * alpha +  thetaA * (1f - alpha)
     }
 
     private var previousYaw = 0f
