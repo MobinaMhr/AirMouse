@@ -134,10 +134,7 @@ class MainActivity : ComponentActivity(), SensorEventListener {
     private var g = Vector3();
     private var m = Vector3();
 
-    private var thetax = 0f;
-    private var thetay = 0f;
-    private var thetaz = 0f;
-
+    private var thetaA = Vector3();
     private var thetawx = 0f;
     private var thetawy = 0f;
     private var thetawz = 0f;
@@ -156,23 +153,23 @@ class MainActivity : ComponentActivity(), SensorEventListener {
 
         lastTimestamp = timestamp
 
-        thetax = atan2(a.y, a.z)
+        thetaA.x = atan2(a.y, a.z)
 
-        thetay = atan2(
+        thetaA.y = atan2(
             -a.x,
             sqrt(a.y * a.y + a.z * a.z)
         )
 
         val bx =
-            m.x * cos(thetax) +
-                    m.y * sin(thetax) * sin(thetay) +
-                    m.z * sin(thetax) * cos(thetay)
+            m.x * cos(thetaA.x) +
+                    m.y * sin(thetaA.x) * sin(thetaA.y) +
+                    m.z * sin(thetaA.x) * cos(thetaA.y)
 
         val by =
-            m.y * cos(thetay) -
-                    m.z * sin(thetay)
+            m.y * cos(thetaA.y) -
+                    m.z * sin(thetaA.y)
 
-        thetaz = atan2(-by, bx)
+        thetaA.z = atan2(-by, bx)
 
         thetawx += g.x * dt
 
@@ -182,15 +179,15 @@ class MainActivity : ComponentActivity(), SensorEventListener {
 
         finalx =
             alpha * thetawx +
-                    (1f - alpha) * thetax
+                    (1f - alpha) * thetaA.x
 
         finaly =
             alpha * thetawy +
-                    (1f - alpha) * thetay
+                    (1f - alpha) * thetaA.y
 
         finalz =
             alpha * thetawz +
-                    (1f - alpha) * thetaz
+                    (1f - alpha) * thetaA.z
     }
 
     private var previousYaw = 0f
