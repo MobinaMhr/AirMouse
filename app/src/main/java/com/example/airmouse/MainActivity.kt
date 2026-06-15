@@ -52,10 +52,6 @@ class MainActivity : ComponentActivity(), SensorEventListener {
     private var clickText by mutableStateOf("Click: not detected")
     private var scrollText by mutableStateOf("Scroll: none")
 
-    private var bias = Point();
-
-    private var gyroscopeOutput = Point();
-
     private var lastClickTime = 0L
     private var lastScrollTime = 0L
 
