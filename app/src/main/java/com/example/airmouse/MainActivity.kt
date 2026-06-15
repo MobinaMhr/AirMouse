@@ -136,10 +136,7 @@ class MainActivity : ComponentActivity(), SensorEventListener {
 
     private var thetaA = Vector3();
     private var thetaW = Vector3();
-
-    private var finalx = 0f;
-    private var finaly = 0f;
-    private var finalz = 0f;
+    private var theta = Vector3();
 
     private fun updateComplementary(timestamp: Long) {
 
@@ -175,15 +172,15 @@ class MainActivity : ComponentActivity(), SensorEventListener {
 
         thetaW.z += g.z * dt
 
-        finalx =
+        theta.x =
             alpha * thetaW.x +
                     (1f - alpha) * thetaA.x
 
-        finaly =
+        theta.y =
             alpha * thetaW.y +
                     (1f - alpha) * thetaA.y
 
-        finalz =
+        theta.z =
             alpha * thetaW.z +
                     (1f - alpha) * thetaA.z
     }
@@ -218,13 +215,13 @@ class MainActivity : ComponentActivity(), SensorEventListener {
         updateComplementary(event.timestamp)
 
         val deltaYaw =
-            finalx - previousYaw
+            theta.x - previousYaw
 
         val deltaPitch =
-            finalz - previousPitch
+            theta.z - previousPitch
 
-        previousYaw = finalx
-        previousPitch = finalz
+        previousYaw = theta.x
+        previousPitch = theta.z
 
         cursorX -= deltaPitch * sensitivity
         cursorY -= deltaYaw * sensitivity
