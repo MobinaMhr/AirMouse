@@ -15,6 +15,7 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.runtime.*
+import com.example.airmouse.ui.Vector3
 import com.example.airmouse.ui.components.AirMouseScreen
 import com.example.airmouse.ui.theme.AirMouseTheme
 import kotlin.math.abs
@@ -129,9 +130,7 @@ class MainActivity : ComponentActivity(), SensorEventListener {
 
     private var lastTimestamp = 0L
 
-    private var ax = 0f;
-    private var ay = 0f;
-    private var az = 0f;
+    private var a = Vector3();
     private var gx = 0f;
     private var gy = 0f;
     private var gz = 0f;
@@ -161,11 +160,11 @@ class MainActivity : ComponentActivity(), SensorEventListener {
 
         lastTimestamp = timestamp
 
-        thetax = atan2(ay, az)
+        thetax = atan2(a.y, a.z)
 
         thetay = atan2(
-            -ax,
-            sqrt(ay * ay + az * az)
+            -a.x,
+            sqrt(a.y * a.y + a.z * a.z)
         )
 
         val bx =
@@ -207,9 +206,9 @@ class MainActivity : ComponentActivity(), SensorEventListener {
         when (event.sensor.type) {
 
             Sensor.TYPE_ACCELEROMETER -> {
-                ax = event.values[0]
-                ay = event.values[1]
-                az = event.values[2]
+                a.x = event.values[0]
+                a.y = event.values[1]
+                a.z = event.values[2]
             }
 
             Sensor.TYPE_GYROSCOPE -> {
