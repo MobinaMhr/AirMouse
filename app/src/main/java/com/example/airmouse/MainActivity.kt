@@ -132,9 +132,7 @@ class MainActivity : ComponentActivity(), SensorEventListener {
 
     private var a = Vector3();
     private var g = Vector3();
-    private var mx = 0f;
-    private var my = 0f;
-    private var mz = 0f;
+    private var m = Vector3();
 
     private var thetax = 0f;
     private var thetay = 0f;
@@ -166,13 +164,13 @@ class MainActivity : ComponentActivity(), SensorEventListener {
         )
 
         val bx =
-            mx * cos(thetax) +
-                    my * sin(thetax) * sin(thetay) +
-                    mz * sin(thetax) * cos(thetay)
+            m.x * cos(thetax) +
+                    m.y * sin(thetax) * sin(thetay) +
+                    m.z * sin(thetax) * cos(thetay)
 
         val by =
-            my * cos(thetay) -
-                    mz * sin(thetay)
+            m.y * cos(thetay) -
+                    m.z * sin(thetay)
 
         thetaz = atan2(-by, bx)
 
@@ -216,9 +214,9 @@ class MainActivity : ComponentActivity(), SensorEventListener {
             }
 
             Sensor.TYPE_MAGNETIC_FIELD -> {
-                mx = event.values[0]
-                my = event.values[1]
-                mz = event.values[2]
+                m.x = event.values[0]
+                m.y = event.values[1]
+                m.z = event.values[2]
             }
         }
 
