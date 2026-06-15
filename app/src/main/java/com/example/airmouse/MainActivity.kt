@@ -55,7 +55,7 @@ class MainActivity : ComponentActivity(), SensorEventListener {
     private var lastClickTime = 0L
     private var lastScrollTime = 0L
 
-    private val sensitivity = 400f
+    private val sensitivity = 500f
     private val deadZone = 0.03f
 
     private val clickThreshold = 3.0f
@@ -222,6 +222,7 @@ class MainActivity : ComponentActivity(), SensorEventListener {
             }
         }
     }
+
     private fun detectClick(correctedY: Float) {
         val now = System.currentTimeMillis()
 
