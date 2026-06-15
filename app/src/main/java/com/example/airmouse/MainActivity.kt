@@ -35,6 +35,9 @@ class MainActivity : ComponentActivity(), SensorEventListener {
 
     private lateinit var sensorManager: SensorManager
     private var gyroscope: Sensor? = null
+    private var accelerometer: Sensor? = null
+    private var magnetometer: Sensor? = null
+
 
     private var cursorX by mutableStateOf(500f)
     private var cursorY by mutableStateOf(500f)
@@ -68,6 +71,14 @@ class MainActivity : ComponentActivity(), SensorEventListener {
         sensorManager = getSystemService(SENSOR_SERVICE) as SensorManager
         gyroscope = sensorManager.getDefaultSensor(Sensor.TYPE_GYROSCOPE)
 
+        accelerometer = sensorManager.getDefaultSensor(
+            Sensor.TYPE_ACCELEROMETER
+        )
+
+        magnetometer = sensorManager.getDefaultSensor(
+            Sensor.TYPE_MAGNETIC_FIELD
+        )
+
         enableEdgeToEdge()
         setContent {
             AirMouseTheme {
@@ -79,6 +90,22 @@ class MainActivity : ComponentActivity(), SensorEventListener {
     override fun onResume() {
         super.onResume()
         gyroscope?.also {
+            sensorManager.registerListener(
+                this,
+                it,
+                SensorManager.SENSOR_DELAY_GAME
+            )
+        }
+
+        accelerometer?.also {
+            sensorManager.registerListener(
+                this,
+                it,
+                SensorManager.SENSOR_DELAY_GAME
+            )
+        }
+
+        magnetometer?.also {
             sensorManager.registerListener(
                 this,
                 it,
