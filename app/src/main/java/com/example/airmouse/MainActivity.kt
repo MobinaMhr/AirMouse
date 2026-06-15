@@ -129,6 +129,8 @@ class MainActivity : ComponentActivity(), SensorEventListener {
     private val alpha = 0.98f
 
     private var lastTimestamp = 0L
+    private var previousYaw = 0f
+    private var previousPitch = 0f
 
     private var a = Vector3();
     private var g = Vector3();
@@ -139,7 +141,6 @@ class MainActivity : ComponentActivity(), SensorEventListener {
     private var theta = Vector3();
 
     private fun updateComplementary(timestamp: Long) {
-
         val dt = if (lastTimestamp == 0L) {
             0.01f
         } else {
@@ -167,9 +168,6 @@ class MainActivity : ComponentActivity(), SensorEventListener {
         theta = thetaW * alpha +  thetaA * (1f - alpha)
     }
 
-    private var previousYaw = 0f
-    private var previousPitch = 0f
-
     override fun onSensorChanged(event: SensorEvent?) {
         if (event == null) return
 
@@ -196,11 +194,8 @@ class MainActivity : ComponentActivity(), SensorEventListener {
 
         updateComplementary(event.timestamp)
 
-        val deltaYaw =
-            theta.x - previousYaw
-
-        val deltaPitch =
-            theta.z - previousPitch
+        val deltaYaw = theta.x - previousYaw
+        val deltaPitch = theta.z - previousPitch
 
         previousYaw = theta.x
         previousPitch = theta.z
