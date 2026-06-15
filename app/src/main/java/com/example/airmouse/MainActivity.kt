@@ -162,9 +162,7 @@ class MainActivity : ComponentActivity(), SensorEventListener {
 
         thetaA.z = atan2(-by, bx)
 
-        thetaW.x += g.x * dt
-        thetaW.y += g.y * dt
-        thetaW.z += g.z * dt
+        thetaW += g * dt
 
         theta.x =
             alpha * thetaW.x +
