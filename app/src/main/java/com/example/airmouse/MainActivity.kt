@@ -131,9 +131,7 @@ class MainActivity : ComponentActivity(), SensorEventListener {
     private var lastTimestamp = 0L
 
     private var a = Vector3();
-    private var gx = 0f;
-    private var gy = 0f;
-    private var gz = 0f;
+    private var g = Vector3();
     private var mx = 0f;
     private var my = 0f;
     private var mz = 0f;
@@ -178,11 +176,11 @@ class MainActivity : ComponentActivity(), SensorEventListener {
 
         thetaz = atan2(-by, bx)
 
-        thetawx = thetawx + gx * dt
+        thetawx += g.x * dt
 
-        thetawy = thetawy + gy * dt
+        thetawy += g.y * dt
 
-        thetawz = thetawz + gz * dt
+        thetawz += g.z * dt
 
         finalx =
             alpha * thetawx +
@@ -212,9 +210,9 @@ class MainActivity : ComponentActivity(), SensorEventListener {
             }
 
             Sensor.TYPE_GYROSCOPE -> {
-                gx = event.values[0]
-                gy = event.values[1]
-                gz = event.values[2]
+                g.x = event.values[0]
+                g.y = event.values[1]
+                g.z = event.values[2]
             }
 
             Sensor.TYPE_MAGNETIC_FIELD -> {
