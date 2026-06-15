@@ -135,9 +135,7 @@ class MainActivity : ComponentActivity(), SensorEventListener {
     private var m = Vector3();
 
     private var thetaA = Vector3();
-    private var thetawx = 0f;
-    private var thetawy = 0f;
-    private var thetawz = 0f;
+    private var thetaW = Vector3();
 
     private var finalx = 0f;
     private var finaly = 0f;
@@ -171,22 +169,22 @@ class MainActivity : ComponentActivity(), SensorEventListener {
 
         thetaA.z = atan2(-by, bx)
 
-        thetawx += g.x * dt
+        thetaW.x += g.x * dt
 
-        thetawy += g.y * dt
+        thetaW.y += g.y * dt
 
-        thetawz += g.z * dt
+        thetaW.z += g.z * dt
 
         finalx =
-            alpha * thetawx +
+            alpha * thetaW.x +
                     (1f - alpha) * thetaA.x
 
         finaly =
-            alpha * thetawy +
+            alpha * thetaW.y +
                     (1f - alpha) * thetaA.y
 
         finalz =
-            alpha * thetawz +
+            alpha * thetaW.z +
                     (1f - alpha) * thetaA.z
     }
 
