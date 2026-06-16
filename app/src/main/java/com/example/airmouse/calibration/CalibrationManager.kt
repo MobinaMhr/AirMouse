@@ -92,8 +92,20 @@ class CalibrationManager {
             else -> false
         }
     }
+    private fun printAccelerometerSamples() {
 
+        println("X+ = $accelXPos")
+        println("X- = $accelXNeg")
+
+        println("Y+ = $accelYPos")
+        println("Y- = $accelYNeg")
+
+        println("Z+ = $accelZPos")
+        println("Z- = $accelZNeg")
+    }
     fun onNextPressed() {
+
+        captureCurrentPose()
 
         when(currentStep) {
 
@@ -143,6 +155,8 @@ class CalibrationManager {
             }
 
             CalibrationStep.ACCEL_Z_NEG -> {
+
+                printAccelerometerSamples()
 
                 currentStep =
                     CalibrationStep.MAGNETOMETER_COLLECTING
