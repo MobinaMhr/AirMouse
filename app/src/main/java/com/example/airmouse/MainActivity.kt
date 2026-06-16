@@ -191,7 +191,10 @@ class MainActivity : ComponentActivity(), SensorEventListener {
                     event.values[1],
                     event.values[2]
                 )
-
+                val correctedA =
+                    calibrationManager
+                        .correctAccelerometer(a)
+                a = correctedA
                 a.x = event.values[0]
                 a.y = event.values[1]
                 a.z = event.values[2]
@@ -216,7 +219,9 @@ class MainActivity : ComponentActivity(), SensorEventListener {
                     event.values[1],
                     event.values[2]
                 )
-
+                m =
+                    calibrationManager
+                        .correctMagnetometer(m)
                 m.x = event.values[0]
                 m.y = event.values[1]
                 m.z = event.values[2]

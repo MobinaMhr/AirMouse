@@ -41,6 +41,18 @@ class CalibrationManager {
     private var accelZPos: Vector3? = null
     private var accelZNeg: Vector3? = null
 
+
+
+
+    private var magMinX = Float.MAX_VALUE
+    private var magMinY = Float.MAX_VALUE
+    private var magMinZ = Float.MAX_VALUE
+
+    private var magMaxX = Float.MIN_VALUE
+    private var magMaxY = Float.MIN_VALUE
+    private var magMaxZ = Float.MIN_VALUE
+    private var magSampleCount = 0
+
     var gyroCalibration: GyroscopeCalibration? = null
 
     var accelerometerCalibration:
@@ -156,17 +168,41 @@ class CalibrationManager {
 
             CalibrationStep.ACCEL_Z_NEG -> {
 
-                printAccelerometerSamples()
-
+//                printAccelerometerSamples()
+                computeAccelerometerCalibration()
                 currentStep =
                     CalibrationStep.MAGNETOMETER_COLLECTING
 
+                startMagnetometerCalibration()
                 instructionText =
                     "Rotate phone in all directions."
             }
 
             else -> {}
         }
+    }
+
+    fun correctAccelerometer(
+        raw: Vector3
+    ): Vector3 {
+
+        val cal =
+            accelerometerCalibration
+                ?: return raw
+
+        return Vector3(
+            x =
+                ((raw.x - cal.offsetX)
+                        / cal.scaleX) * 9.81f,
+
+            y =
+                ((raw.y - cal.offsetY)
+                        / cal.scaleY) * 9.81f,
+
+            z =
+                ((raw.z - cal.offsetZ)
+                        / cal.scaleZ) * 9.81f
+        )
     }
     fun onGyroscopeSample(
         x: Float,
@@ -215,15 +251,135 @@ class CalibrationManager {
         latestAccel.z = z
     }
 
+    private fun computeAccelerometerCalibration() {
+
+        if (
+            accelXPos == null ||
+            accelXNeg == null ||
+            accelYPos == null ||
+            accelYNeg == null ||
+            accelZPos == null ||
+            accelZNeg == null
+        ) {
+            return
+        }
+
+        val maxX = accelXPos!!.x
+        val minX = accelXNeg!!.x
+
+        val maxY = accelYPos!!.y
+        val minY = accelYNeg!!.y
+
+        val maxZ = accelZPos!!.z
+        val minZ = accelZNeg!!.z
+
+        val offsetX = (maxX + minX) / 2f
+        val offsetY = (maxY + minY) / 2f
+        val offsetZ = (maxZ + minZ) / 2f
+
+        val scaleX = (maxX - minX) / 2f
+        val scaleY = (maxY - minY) / 2f
+        val scaleZ = (maxZ - minZ) / 2f
+
+        accelerometerCalibration =
+            AccelerometerCalibration(
+                offsetX,
+                offsetY,
+                offsetZ,
+
+                scaleX,
+                scaleY,
+                scaleZ
+            )
+    }
+
+    private fun startMagnetometerCalibration() {
+
+        magMinX = Float.MAX_VALUE
+        magMinY = Float.MAX_VALUE
+        magMinZ = Float.MAX_VALUE
+
+        magMaxX = -Float.MAX_VALUE
+        magMaxY = -Float.MAX_VALUE
+        magMaxZ = -Float.MAX_VALUE
+
+        magSampleCount = 0
+
+        instructionText =
+            """
+        Rotate the phone slowly.
+
+        Cover all orientations.
+        Draw figure-eight motions.
+        """.trimIndent()
+    }
     fun onMagnetometerSample(
         x: Float,
         y: Float,
         z: Float
     ) {
-        // TODO
+
+        if (
+            currentStep !=
+            CalibrationStep.MAGNETOMETER_COLLECTING
+        ) {
+            return
+        }
+
+        magMinX = minOf(magMinX, x)
+        magMinY = minOf(magMinY, y)
+        magMinZ = minOf(magMinZ, z)
+
+        magMaxX = maxOf(magMaxX, x)
+        magMaxY = maxOf(magMaxY, y)
+        magMaxZ = maxOf(magMaxZ, z)
+
+        magSampleCount++
+
+
+        if (magSampleCount >= 2000) {
+            finishMagnetometerCalibration()
+        }
     }
 
+    private fun finishMagnetometerCalibration() {
 
+        val offsetX =
+            (magMaxX + magMinX) / 2f
+
+        val offsetY =
+            (magMaxY + magMinY) / 2f
+
+        val offsetZ =
+            (magMaxZ + magMinZ) / 2f
+
+        val scaleX =
+            (magMaxX - magMinX) / 2f
+
+        val scaleY =
+            (magMaxY - magMinY) / 2f
+
+        val scaleZ =
+            (magMaxZ - magMinZ) / 2f
+
+        magnetometerCalibration =
+            MagnetometerCalibration(
+                offsetX,
+                offsetY,
+                offsetZ,
+
+                scaleX,
+                scaleY,
+                scaleZ
+            )
+
+
+        currentStep =
+            CalibrationStep.FINISHED
+
+        instructionText =
+            "Calibration completed."
+    }
     fun startCalibration() {
 
         status = CalibrationStatus.CALIBRATING
@@ -232,6 +388,29 @@ class CalibrationManager {
 
         instructionText =
             "Keep the phone completely still on a flat surface."
+    }
+
+    fun correctMagnetometer(
+        raw: Vector3
+    ): Vector3 {
+
+        val cal =
+            magnetometerCalibration
+                ?: return raw
+
+        return Vector3(
+            x =
+                (raw.x - cal.offsetX)
+                        / cal.scaleX,
+
+            y =
+                (raw.y - cal.offsetY)
+                        / cal.scaleY,
+
+            z =
+                (raw.z - cal.offsetZ)
+                        / cal.scaleZ
+        )
     }
 
     fun nextStep() {
