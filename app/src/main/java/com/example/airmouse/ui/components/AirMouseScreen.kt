@@ -23,10 +23,12 @@ import com.example.airmouse.ui.theme.SecondaryColor
 fun AirMouseScreen(
     cursorX: Float,
     cursorY: Float,
-    calibrationStatus: CalibrationStatus,
+    calibrationStatus : CalibrationStatus,
     calibrationInstruction: String,
-    onCalibrateClicked: () -> Unit
-) {
+    showNextButton: Boolean,
+    onCalibrateClicked: () -> Unit,
+    onNextClicked: () -> Unit
+){
     Box(
         modifier = Modifier
             .fillMaxSize()
@@ -58,10 +60,12 @@ fun AirMouseScreen(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.SpaceBetween
             ) {
+
                 Button(
-                    {println("Button clicked")},
+                    { println("Button clicked") },
                     "START MOUSE",
-                    PrimaryColor)
+                    PrimaryColor
+                )
 
                 Button(
                     onCalibrateClicked,
@@ -69,6 +73,19 @@ fun AirMouseScreen(
                     SecondaryColor
                 )
             }
+            Spacer(Modifier.height(20.dp))
+
+
+            if (showNextButton) {
+
+                Button(
+                    onNextClicked,
+                    "NEXT",
+                    SecondaryColor
+                )
+            }
+
+            Spacer(Modifier.height(12.dp))
 
             Spacer(Modifier.height(25.dp))
 

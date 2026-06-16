@@ -22,7 +22,6 @@ class CalibrationManager {
         private set
 
 
-
     private var gyroCount = 0
     private var gyroSumX = 0f
     private var gyroSumY = 0f
@@ -36,7 +35,84 @@ class CalibrationManager {
     var magnetometerCalibration:
             MagnetometerCalibration? = null
 
+    fun shouldShowNextButton(): Boolean {
 
+        return when(currentStep) {
+
+            CalibrationStep.ACCEL_X_POS,
+            CalibrationStep.ACCEL_X_NEG,
+
+            CalibrationStep.ACCEL_Y_POS,
+            CalibrationStep.ACCEL_Y_NEG,
+
+            CalibrationStep.ACCEL_Z_POS,
+            CalibrationStep.ACCEL_Z_NEG -> true
+
+            else -> false
+        }
+    }
+
+    fun onNextPressed() {
+
+        when(currentStep) {
+
+            CalibrationStep.ACCEL_X_POS -> {
+
+                currentStep =
+                    CalibrationStep.ACCEL_X_NEG
+
+                instructionText =
+                    "Place phone with -X upward and press NEXT."
+            }
+
+            CalibrationStep.ACCEL_X_NEG -> {
+
+                currentStep =
+                    CalibrationStep.ACCEL_Y_POS
+
+                instructionText =
+                    "Place phone with +Y upward and press NEXT."
+            }
+
+            CalibrationStep.ACCEL_Y_POS -> {
+
+                currentStep =
+                    CalibrationStep.ACCEL_Y_NEG
+
+                instructionText =
+                    "Place phone with -Y upward and press NEXT."
+            }
+
+            CalibrationStep.ACCEL_Y_NEG -> {
+
+                currentStep =
+                    CalibrationStep.ACCEL_Z_POS
+
+                instructionText =
+                    "Place phone with +Z upward and press NEXT."
+            }
+
+            CalibrationStep.ACCEL_Z_POS -> {
+
+                currentStep =
+                    CalibrationStep.ACCEL_Z_NEG
+
+                instructionText =
+                    "Place phone with -Z upward and press NEXT."
+            }
+
+            CalibrationStep.ACCEL_Z_NEG -> {
+
+                currentStep =
+                    CalibrationStep.MAGNETOMETER_COLLECTING
+
+                instructionText =
+                    "Rotate phone in all directions."
+            }
+
+            else -> {}
+        }
+    }
     fun onGyroscopeSample(
         x: Float,
         y: Float,

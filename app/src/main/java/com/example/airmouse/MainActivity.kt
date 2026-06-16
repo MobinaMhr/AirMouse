@@ -80,7 +80,6 @@ class MainActivity : ComponentActivity(), SensorEventListener {
         magnetometer = sensorManager.getDefaultSensor(
             Sensor.TYPE_MAGNETIC_FIELD
         )
-
         enableEdgeToEdge()
         setContent {
             AirMouseTheme {
@@ -93,9 +92,13 @@ class MainActivity : ComponentActivity(), SensorEventListener {
 
                     calibrationInstruction =
                         calibrationManager.instructionText,
+                    showNextButton = calibrationManager.shouldShowNextButton(),
 
                     onCalibrateClicked = {
                         calibrationManager.startCalibration()
+                    },
+                    onNextClicked = {
+                        calibrationManager.onNextPressed()
                     }
                 )
             }
