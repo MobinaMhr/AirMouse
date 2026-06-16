@@ -58,9 +58,16 @@ fun AirMouseScreen(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.SpaceBetween
             ) {
-                Button({println("Button clicked")}, "START MOUSE", PrimaryColor)
-                
-                Button({println("Button clicked")}, "CALIBRATE", SecondaryColor)
+                Button(
+                    {println("Button clicked")},
+                    "START MOUSE",
+                    PrimaryColor)
+
+                Button(
+                    onCalibrateClicked,
+                    "CALIBRATE",
+                    SecondaryColor
+                )
             }
 
             Spacer(Modifier.height(25.dp))

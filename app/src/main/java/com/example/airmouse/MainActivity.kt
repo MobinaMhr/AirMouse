@@ -14,6 +14,7 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.runtime.*
+import com.example.airmouse.calibration.CalibrationManager
 import com.example.airmouse.ui.Vector3
 import com.example.airmouse.ui.components.AirMouseScreen
 import com.example.airmouse.ui.theme.AirMouseTheme
@@ -37,7 +38,7 @@ class MainActivity : ComponentActivity(), SensorEventListener {
     private val serverIp = "192.168.1.5"
     private val serverPort = 5005
 
-
+    private val calibrationManager = CalibrationManager()
     private lateinit var sensorManager: SensorManager
     private var gyroscope: Sensor? = null
     private var accelerometer: Sensor? = null
@@ -83,7 +84,20 @@ class MainActivity : ComponentActivity(), SensorEventListener {
         enableEdgeToEdge()
         setContent {
             AirMouseTheme {
-                AirMouseScreen(cursorX, cursorY)
+                AirMouseScreen(
+                    cursorX = cursorX,
+                    cursorY = cursorY,
+
+                    calibrationStatus =
+                        calibrationManager.status,
+
+                    calibrationInstruction =
+                        calibrationManager.instructionText,
+
+                    onCalibrateClicked = {
+                        calibrationManager.startCalibration()
+                    }
+                )
             }
         }
     }
@@ -169,18 +183,37 @@ class MainActivity : ComponentActivity(), SensorEventListener {
         when (event.sensor.type) {
 
             Sensor.TYPE_ACCELEROMETER -> {
+                calibrationManager.onAccelerometerSample(
+                    event.values[0],
+                    event.values[1],
+                    event.values[2]
+                )
+
                 a.x = event.values[0]
                 a.y = event.values[1]
                 a.z = event.values[2]
             }
 
             Sensor.TYPE_GYROSCOPE -> {
+
+                calibrationManager.onGyroscopeSample(
+                    event.values[0],
+                    event.values[1],
+                    event.values[2]
+                )
+
                 g.x = event.values[0]
                 g.y = event.values[1]
                 g.z = event.values[2]
             }
 
             Sensor.TYPE_MAGNETIC_FIELD -> {
+                calibrationManager.onMagnetometerSample(
+                    event.values[0],
+                    event.values[1],
+                    event.values[2]
+                )
+
                 m.x = event.values[0]
                 m.y = event.values[1]
                 m.z = event.values[2]

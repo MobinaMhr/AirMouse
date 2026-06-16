@@ -21,6 +21,32 @@ class CalibrationManager {
     )
         private set
 
+
+    fun onGyroscopeSample(
+        x: Float,
+        y: Float,
+        z: Float
+    ) {
+        // TODO
+    }
+
+    fun onAccelerometerSample(
+        x: Float,
+        y: Float,
+        z: Float
+    ) {
+        // TODO
+    }
+
+    fun onMagnetometerSample(
+        x: Float,
+        y: Float,
+        z: Float
+    ) {
+        // TODO
+    }
+
+
     fun startCalibration() {
 
         status = CalibrationStatus.CALIBRATING
