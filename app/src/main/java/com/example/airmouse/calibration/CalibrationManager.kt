@@ -105,17 +105,37 @@ class CalibrationManager {
         }
     }
 
-    fun printAccelerometerSamples(): String {
-        return """
-            X+ = $accelXPos
-            X- = $accelXNeg
-            
-            Y+ = $accelYPos
-            Y- = $accelYNeg
-            
-            Z+ = $accelZPos
-            Z- = $accelZNeg
-        """.trimIndent()
+    fun printAccelerometerSamples(): AccelerometerCalibrationLogger {
+        var posState : String  = ""
+        val accel = latestAccel.copy()
+        when(currentStep) {
+
+            CalibrationStep.ACCEL_X_POS ->
+                posState = "X_POS"
+
+            CalibrationStep.ACCEL_X_NEG ->
+                posState = "X_NEG"
+
+            CalibrationStep.ACCEL_Y_POS ->
+                posState = "Y_POS"
+
+            CalibrationStep.ACCEL_Y_NEG ->
+                posState = "Y_NEG"
+
+            CalibrationStep.ACCEL_Z_POS ->
+                posState = "Z_POS"
+
+            CalibrationStep.ACCEL_Z_NEG ->
+                posState = "Z_NEG"
+
+            else -> {}
+        }
+        return AccelerometerCalibrationLogger(
+            posState,
+            accel.x,
+            accel.y,
+            accel.z
+        )
     }
 
     fun onNextPressed() {

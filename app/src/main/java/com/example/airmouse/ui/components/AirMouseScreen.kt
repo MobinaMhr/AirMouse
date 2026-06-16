@@ -15,6 +15,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
+import com.example.airmouse.calibration.AccelerometerCalibrationLogger
 import com.example.airmouse.calibration.CalibrationStatus
 import com.example.airmouse.ui.theme.PrimaryColor
 import com.example.airmouse.ui.theme.SecondaryColor
@@ -28,7 +29,7 @@ fun AirMouseScreen(
     showNextButton: Boolean,
     onCalibrateClicked: () -> Unit,
     onNextClicked: () -> Unit,
-    accelerometerSamplesPrinter : String
+    accelerometerSamplesPrinter : AccelerometerCalibrationLogger
 ){
     Box(
         modifier = Modifier

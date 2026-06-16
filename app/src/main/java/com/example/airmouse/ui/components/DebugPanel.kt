@@ -10,22 +10,23 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
+import com.example.airmouse.calibration.AccelerometerCalibrationLogger
 import com.example.airmouse.ui.theme.BackgroundColor
 
 @Composable
-fun DebugPanel(accelerometerSamples : String) {
+fun DebugPanel(accelerometerSamples : AccelerometerCalibrationLogger) {
     Column(
         modifier = Modifier
             .fillMaxWidth()
-            .background(BackgroundColor, RoundedCornerShape(4.dp))
+            .background(BackgroundColor, RoundedCornerShape(6.dp))
             .padding(16.dp)
     ) {
-//        Text(text = "some text", color = Color.Gray)
-//        Text(text = "some text", color = Color.Gray)
-//        Text(text = "some text", color = Color.Gray)
-        Text(
-            text = accelerometerSamples,
-            color = Color.Gray
-        )
+        Text(text = "position : ${accelerometerSamples.posState}", color = Color.Gray)
+        Text(text = "acceleration along x-axis : ${accelerometerSamples.x}", color = Color.Gray)
+        Text(text = "acceleration along y-axis : ${accelerometerSamples.y}", color = Color.Gray)
+        Text(text = "acceleration along z-axis : ${accelerometerSamples.z}", color = Color.Gray)
+
+
+
     }
 }
