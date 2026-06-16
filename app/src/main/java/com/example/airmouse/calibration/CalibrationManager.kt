@@ -22,6 +22,15 @@ class CalibrationManager {
         private set
 
 
+    var gyroCalibration: GyroscopeCalibration? = null
+
+    var accelerometerCalibration:
+            AccelerometerCalibration? = null
+
+    var magnetometerCalibration:
+            MagnetometerCalibration? = null
+
+
     fun onGyroscopeSample(
         x: Float,
         y: Float,
@@ -51,7 +60,7 @@ class CalibrationManager {
 
         status = CalibrationStatus.CALIBRATING
 
-        currentStep = CalibrationStep.GYROSCOPE
+        currentStep = CalibrationStep.GYRO_COLLECTING
 
         instructionText =
             "Keep the phone completely still on a flat surface."
