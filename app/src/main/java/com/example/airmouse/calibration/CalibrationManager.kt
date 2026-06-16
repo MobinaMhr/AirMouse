@@ -22,6 +22,12 @@ class CalibrationManager {
         private set
 
 
+
+    private var gyroCount = 0
+    private var gyroSumX = 0f
+    private var gyroSumY = 0f
+    private var gyroSumZ = 0f
+
     var gyroCalibration: GyroscopeCalibration? = null
 
     var accelerometerCalibration:
@@ -36,7 +42,36 @@ class CalibrationManager {
         y: Float,
         z: Float
     ) {
-        // TODO
+        if (
+            currentStep !=
+            CalibrationStep.GYRO_COLLECTING
+        ) return
+        gyroSumX += x
+        gyroSumY += y
+        gyroSumZ += z
+
+        gyroCount++
+        if (gyroCount >= 500) {
+            finishGyroCalibration()
+        }
+    }
+
+    private fun finishGyroCalibration()
+    {
+        val biasX = gyroSumX / gyroCount
+        val biasY = gyroSumY / gyroCount
+        val biasZ = gyroSumZ / gyroCount
+        gyroCalibration =
+            GyroscopeCalibration(
+                biasX,
+                biasY,
+                biasZ
+            )
+        currentStep =
+            CalibrationStep.ACCEL_X_POS
+
+        instructionText =
+            "Place phone with +X upward."
     }
 
     fun onAccelerometerSample(
