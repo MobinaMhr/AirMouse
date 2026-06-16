@@ -207,7 +207,11 @@ class MainActivity : ComponentActivity(), SensorEventListener {
                     event.values[1],
                     event.values[2]
                 )
+                val correctedGyro =
+                    calibrationManager
+                        .correctGyroscope(g)
 
+                g = correctedGyro
                 g.x = event.values[0]
                 g.y = event.values[1]
                 g.z = event.values[2]

@@ -241,6 +241,19 @@ class CalibrationManager {
             "Place phone with +X upward."
     }
 
+    fun correctGyroscope(
+        raw: Vector3
+    ): Vector3 {
+
+        val cal = gyroCalibration ?: return raw
+
+        return Vector3(
+            x = raw.x - cal.biasX,
+            y = raw.y - cal.biasY,
+            z = raw.z - cal.biasZ
+        )
+    }
+
     fun onAccelerometerSample(
         x: Float,
         y: Float,
