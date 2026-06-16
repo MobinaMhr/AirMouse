@@ -15,6 +15,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
+import com.example.airmouse.calibration.CalibrationStatus
 import com.example.airmouse.ui.theme.PrimaryColor
 import com.example.airmouse.ui.theme.SecondaryColor
 
@@ -22,6 +23,9 @@ import com.example.airmouse.ui.theme.SecondaryColor
 fun AirMouseScreen(
     cursorX: Float,
     cursorY: Float,
+    calibrationStatus: CalibrationStatus,
+    calibrationInstruction: String,
+    onCalibrateClicked: () -> Unit
 ) {
     Box(
         modifier = Modifier
@@ -42,6 +46,11 @@ fun AirMouseScreen(
             Spacer(Modifier.height(25.dp))
             
             ClickStatusBadge(false)
+
+            CalibrationPanel(
+                status = calibrationStatus,
+                message = calibrationInstruction
+            )
 
             Spacer(Modifier.height(25.dp))
 
