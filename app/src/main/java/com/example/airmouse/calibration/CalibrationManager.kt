@@ -3,6 +3,7 @@ package com.example.airmouse.calibration
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import com.example.airmouse.ui.Vector3
 
 class CalibrationManager {
 
@@ -27,6 +28,19 @@ class CalibrationManager {
     private var gyroSumY = 0f
     private var gyroSumZ = 0f
 
+
+
+    private var latestAccel = Vector3()
+
+    private var accelXPos: Vector3? = null
+    private var accelXNeg: Vector3? = null
+
+    private var accelYPos: Vector3? = null
+    private var accelYNeg: Vector3? = null
+
+    private var accelZPos: Vector3? = null
+    private var accelZNeg: Vector3? = null
+
     var gyroCalibration: GyroscopeCalibration? = null
 
     var accelerometerCalibration:
@@ -34,6 +48,33 @@ class CalibrationManager {
 
     var magnetometerCalibration:
             MagnetometerCalibration? = null
+
+
+    private fun captureCurrentPose() {
+
+        when(currentStep) {
+
+            CalibrationStep.ACCEL_X_POS ->
+                accelXPos = latestAccel.copy()
+
+            CalibrationStep.ACCEL_X_NEG ->
+                accelXNeg = latestAccel.copy()
+
+            CalibrationStep.ACCEL_Y_POS ->
+                accelYPos = latestAccel.copy()
+
+            CalibrationStep.ACCEL_Y_NEG ->
+                accelYNeg = latestAccel.copy()
+
+            CalibrationStep.ACCEL_Z_POS ->
+                accelZPos = latestAccel.copy()
+
+            CalibrationStep.ACCEL_Z_NEG ->
+                accelZNeg = latestAccel.copy()
+
+            else -> {}
+        }
+    }
 
     fun shouldShowNextButton(): Boolean {
 
@@ -155,7 +196,9 @@ class CalibrationManager {
         y: Float,
         z: Float
     ) {
-        // TODO
+        latestAccel.x = x
+        latestAccel.y = y
+        latestAccel.z = z
     }
 
     fun onMagnetometerSample(
