@@ -149,7 +149,7 @@ class CalibrationManager {
                     CalibrationStep.ACCEL_X_NEG
 
                 instructionText =
-                    "Place phone with -X to the left and press NEXT"
+                    "Place phone on its -X-axis and press NEXT"
             }
 
             CalibrationStep.ACCEL_X_NEG -> {
@@ -158,7 +158,7 @@ class CalibrationManager {
                     CalibrationStep.ACCEL_Y_POS
 
                 instructionText =
-                    "Place phone with +Y push towards laptop screen and press NEXT."
+                    "Place phone on its +Y-axis and press NEXT."
             }
 
             CalibrationStep.ACCEL_Y_POS -> {
@@ -167,7 +167,7 @@ class CalibrationManager {
                     CalibrationStep.ACCEL_Y_NEG
 
                 instructionText =
-                    "Place phone with -Y pull towards yourself and press NEXT."
+                    "Place phone on its -Y-axis and press NEXT."
             }
 
             CalibrationStep.ACCEL_Y_NEG -> {
@@ -176,7 +176,7 @@ class CalibrationManager {
                     CalibrationStep.ACCEL_Z_POS
 
                 instructionText =
-                    "Place phone with +Z upward and press NEXT."
+                    "Place phone on its +Z-axis and press NEXT."
             }
 
             CalibrationStep.ACCEL_Z_POS -> {
@@ -185,7 +185,7 @@ class CalibrationManager {
                     CalibrationStep.ACCEL_Z_NEG
 
                 instructionText =
-                    "Place phone with -Z downward and press NEXT."
+                    "Place phone on its -Z-axis and press NEXT."
             }
 
             CalibrationStep.ACCEL_Z_NEG -> {
@@ -259,7 +259,7 @@ class CalibrationManager {
             CalibrationStep.ACCEL_X_POS
 
         instructionText =
-            "Place phone with +X to the right and press NEXT."
+            "Place phone on its +X-axis and press NEXT."
     }
 
     fun correctGyroscope(
