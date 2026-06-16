@@ -20,7 +20,7 @@ fun Button(
 ) {
     Button(
         onClick = onClick,
-        modifier = Modifier.height(56.dp),
+        modifier = Modifier.height(35.dp),
         colors = ButtonDefaults.buttonColors(containerColor = containerColor),
         shape = RoundedCornerShape(50)
     ) {

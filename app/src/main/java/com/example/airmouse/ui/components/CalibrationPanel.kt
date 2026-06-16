@@ -20,14 +20,14 @@ fun CalibrationPanel(
         modifier = Modifier.fillMaxWidth()
     ) {
 
-        Text(
-            text = "Calibration",
-            color = Color.White
-        )
-
-        Spacer(
-            Modifier.height(8.dp)
-        )
+//        Text(
+//            text = "Calibration",
+//            color = Color.White
+//        )
+//
+//        Spacer(
+//            Modifier.height(8.dp)
+//        )
 
         Text(
             text = status.name,

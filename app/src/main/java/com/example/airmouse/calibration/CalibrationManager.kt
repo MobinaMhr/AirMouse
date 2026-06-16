@@ -63,7 +63,6 @@ class CalibrationManager {
 
 
     private fun captureCurrentPose() {
-
         when(currentStep) {
 
             CalibrationStep.ACCEL_X_POS ->
