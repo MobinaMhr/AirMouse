@@ -191,13 +191,17 @@ class MainActivity : ComponentActivity(), SensorEventListener {
                     event.values[1],
                     event.values[2]
                 )
-                val correctedA =
-                    calibrationManager
-                        .correctAccelerometer(a)
-                a = correctedA
-                a.x = event.values[0]
-                a.y = event.values[1]
-                a.z = event.values[2]
+                a = calibrationManager
+                    .correctAccelerometer(
+                        Vector3(
+                            x = event.values[0],
+                            y = event.values[1],
+                            z = event.values[2],
+                        )
+                    )
+//                a.x = event.values[0]
+//                a.y = event.values[1]
+//                a.z = event.values[2]
             }
 
             Sensor.TYPE_GYROSCOPE -> {
@@ -207,14 +211,17 @@ class MainActivity : ComponentActivity(), SensorEventListener {
                     event.values[1],
                     event.values[2]
                 )
-                val correctedGyro =
-                    calibrationManager
-                        .correctGyroscope(g)
+                g = calibrationManager.correctGyroscope(
+                    Vector3(
+                        x = event.values[0],
+                        y = event.values[1],
+                        z = event.values[2]
+                    )
+                )
 
-                g = correctedGyro
-                g.x = event.values[0]
-                g.y = event.values[1]
-                g.z = event.values[2]
+//                g.x = event.values[0]
+//                g.y = event.values[1]
+//                g.z = event.values[2]
             }
 
             Sensor.TYPE_MAGNETIC_FIELD -> {
@@ -225,10 +232,16 @@ class MainActivity : ComponentActivity(), SensorEventListener {
                 )
                 m =
                     calibrationManager
-                        .correctMagnetometer(m)
-                m.x = event.values[0]
-                m.y = event.values[1]
-                m.z = event.values[2]
+                        .correctMagnetometer(
+                            Vector3(
+                                x = event.values[0],
+                                y = event.values[1],
+                                z = event.values[2]
+                            )
+                        )
+//                m.x = event.values[0]
+//                m.y = event.values[1]
+//                m.z = event.values[2]
             }
         }
 

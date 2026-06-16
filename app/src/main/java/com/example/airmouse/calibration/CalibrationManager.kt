@@ -390,6 +390,7 @@ class CalibrationManager {
         currentStep =
             CalibrationStep.FINISHED
 
+        finishCalibration()
         instructionText =
             "Calibration completed."
     }
