@@ -27,7 +27,8 @@ fun AirMouseScreen(
     calibrationInstruction: String,
     showNextButton: Boolean,
     onCalibrateClicked: () -> Unit,
-    onNextClicked: () -> Unit
+    onNextClicked: () -> Unit,
+    accelerometerSamplesPrinter : String
 ){
     Box(
         modifier = Modifier
@@ -89,7 +90,7 @@ fun AirMouseScreen(
 
             Spacer(Modifier.height(25.dp))
 
-            DebugPanel()
+            DebugPanel(accelerometerSamplesPrinter)
         }
     }
 }

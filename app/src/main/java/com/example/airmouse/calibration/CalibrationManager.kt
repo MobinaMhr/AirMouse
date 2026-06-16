@@ -104,17 +104,20 @@ class CalibrationManager {
             else -> false
         }
     }
-    private fun printAccelerometerSamples() {
 
-        println("X+ = $accelXPos")
-        println("X- = $accelXNeg")
-
-        println("Y+ = $accelYPos")
-        println("Y- = $accelYNeg")
-
-        println("Z+ = $accelZPos")
-        println("Z- = $accelZNeg")
+    fun printAccelerometerSamples(): String {
+        return """
+            X+ = $accelXPos
+            X- = $accelXNeg
+            
+            Y+ = $accelYPos
+            Y- = $accelYNeg
+            
+            Z+ = $accelZPos
+            Z- = $accelZNeg
+        """.trimIndent()
     }
+
     fun onNextPressed() {
 
         captureCurrentPose()
@@ -127,7 +130,7 @@ class CalibrationManager {
                     CalibrationStep.ACCEL_X_NEG
 
                 instructionText =
-                    "Place phone with -X upward and press NEXT."
+                    "Place phone with -X to the left and press NEXT"
             }
 
             CalibrationStep.ACCEL_X_NEG -> {
@@ -136,7 +139,7 @@ class CalibrationManager {
                     CalibrationStep.ACCEL_Y_POS
 
                 instructionText =
-                    "Place phone with +Y upward and press NEXT."
+                    "Place phone with +Y push towards laptop screen and press NEXT."
             }
 
             CalibrationStep.ACCEL_Y_POS -> {
@@ -145,7 +148,7 @@ class CalibrationManager {
                     CalibrationStep.ACCEL_Y_NEG
 
                 instructionText =
-                    "Place phone with -Y upward and press NEXT."
+                    "Place phone with -Y pull towards yourself and press NEXT."
             }
 
             CalibrationStep.ACCEL_Y_NEG -> {
@@ -163,12 +166,11 @@ class CalibrationManager {
                     CalibrationStep.ACCEL_Z_NEG
 
                 instructionText =
-                    "Place phone with -Z upward and press NEXT."
+                    "Place phone with -Z downward and press NEXT."
             }
 
             CalibrationStep.ACCEL_Z_NEG -> {
 
-//                printAccelerometerSamples()
                 computeAccelerometerCalibration()
                 currentStep =
                     CalibrationStep.MAGNETOMETER_COLLECTING
@@ -238,7 +240,7 @@ class CalibrationManager {
             CalibrationStep.ACCEL_X_POS
 
         instructionText =
-            "Place phone with +X upward."
+            "Place phone with +X to the right and press NEXT."
     }
 
     fun correctGyroscope(
@@ -299,7 +301,6 @@ class CalibrationManager {
                 offsetX,
                 offsetY,
                 offsetZ,
-
                 scaleX,
                 scaleY,
                 scaleZ

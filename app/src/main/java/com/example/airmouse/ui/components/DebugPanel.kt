@@ -13,15 +13,19 @@ import androidx.compose.ui.unit.dp
 import com.example.airmouse.ui.theme.BackgroundColor
 
 @Composable
-fun DebugPanel() {
+fun DebugPanel(accelerometerSamples : String) {
     Column(
         modifier = Modifier
             .fillMaxWidth()
             .background(BackgroundColor, RoundedCornerShape(4.dp))
             .padding(16.dp)
     ) {
-        Text(text = "some text", color = Color.Gray)
-        Text(text = "some text", color = Color.Gray)
-        Text(text = "some text", color = Color.Gray)
+//        Text(text = "some text", color = Color.Gray)
+//        Text(text = "some text", color = Color.Gray)
+//        Text(text = "some text", color = Color.Gray)
+        Text(
+            text = accelerometerSamples,
+            color = Color.Gray
+        )
     }
 }

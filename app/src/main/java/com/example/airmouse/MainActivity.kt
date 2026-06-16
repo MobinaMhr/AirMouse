@@ -99,7 +99,8 @@ class MainActivity : ComponentActivity(), SensorEventListener {
                     },
                     onNextClicked = {
                         calibrationManager.onNextPressed()
-                    }
+                    },
+                    accelerometerSamplesPrinter = calibrationManager.printAccelerometerSamples()
                 )
             }
         }
