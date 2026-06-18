@@ -17,6 +17,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import com.example.airmouse.calibration.AccelerometerCalibrationLogger
 import com.example.airmouse.calibration.CalibrationStatus
+import com.example.airmouse.ui.Vector3
 import com.example.airmouse.ui.theme.PrimaryColor
 import com.example.airmouse.ui.theme.SecondaryColor
 
@@ -32,7 +33,8 @@ fun AirMouseScreen(
     onCalibrateClicked: () -> Unit,
     onStartClicked: () -> Unit,
     onNextClicked: () -> Unit,
-    accelerometerSamplesPrinter : AccelerometerCalibrationLogger
+    accelerometerSamplesPrinter : AccelerometerCalibrationLogger,
+    gyroSample: Vector3
 ){
     Box(
         modifier = Modifier
@@ -93,7 +95,12 @@ fun AirMouseScreen(
             }
             Spacer(Modifier.height(25.dp))
 
-            DebugPanel(accelerometerSamplesPrinter,cursorX, cursorY)
+            DebugPanel(
+                gyroSample,
+                accelerometerSamplesPrinter,
+                cursorX,
+                cursorY
+            )
         }
     }
 }

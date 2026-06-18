@@ -239,10 +239,7 @@ class CalibrationManager {
         y: Float,
         z: Float
     ) {
-        if (
-            currentStep !=
-            CalibrationStep.GYRO_COLLECTING
-        ) return
+        if (currentStep != CalibrationStep.GYRO_COLLECTING) return
         gyroSumX += x
         gyroSumY += y
         gyroSumZ += z
@@ -264,11 +261,9 @@ class CalibrationManager {
                 biasY,
                 biasZ
             )
-        currentStep =
-            CalibrationStep.ACCEL_X_POS
+        currentStep = CalibrationStep.ACCEL_X_POS
 
-        instructionText =
-            "Place phone on its +X-axis and press NEXT."
+        instructionText = "Place phone on its +X-axis and press NEXT."
     }
 
     fun correctGyroscope(
@@ -423,7 +418,6 @@ class CalibrationManager {
             "Calibration completed."
     }
     fun startCalibration() {
-
         status = CalibrationStatus.CALIBRATING
 
         currentStep = CalibrationStep.GYRO_COLLECTING

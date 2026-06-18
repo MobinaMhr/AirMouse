@@ -104,7 +104,8 @@ class MainActivity : ComponentActivity(), SensorEventListener {
                     onNextClicked = {
                         calibrationManager.onNextPressed()
                     },
-                    accelerometerSamplesPrinter = calibrationManager.printAccelerometerSamples()
+                    accelerometerSamplesPrinter = calibrationManager.printAccelerometerSamples(),
+                    gyroSample = g
                 )
             }
         }
