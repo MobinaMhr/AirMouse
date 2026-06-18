@@ -147,65 +147,40 @@ class CalibrationManager {
     }
 
     fun onNextPressed() {
-
         captureCurrentPose()
 
         when(currentStep) {
-
             CalibrationStep.ACCEL_X_POS -> {
-
-                currentStep =
-                    CalibrationStep.ACCEL_X_NEG
-
-                instructionText =
-                    "Place phone on its -X-axis and press NEXT"
+                currentStep = CalibrationStep.ACCEL_X_NEG
+                instructionText = "Place phone on its -X-axis and press NEXT"
             }
 
             CalibrationStep.ACCEL_X_NEG -> {
-
-                currentStep =
-                    CalibrationStep.ACCEL_Y_POS
-
-                instructionText =
-                    "Place phone on its +Y-axis and press NEXT."
+                currentStep = CalibrationStep.ACCEL_Y_POS
+                instructionText = "Place phone on its +Y-axis and press NEXT."
             }
 
             CalibrationStep.ACCEL_Y_POS -> {
-
-                currentStep =
-                    CalibrationStep.ACCEL_Y_NEG
-
-                instructionText =
-                    "Place phone on its -Y-axis and press NEXT."
+                currentStep = CalibrationStep.ACCEL_Y_NEG
+                instructionText = "Place phone on its -Y-axis and press NEXT."
             }
 
             CalibrationStep.ACCEL_Y_NEG -> {
-
-                currentStep =
-                    CalibrationStep.ACCEL_Z_POS
-
-                instructionText =
-                    "Place phone on its +Z-axis and press NEXT."
+                currentStep = CalibrationStep.ACCEL_Z_POS
+                instructionText = "Place phone on its +Z-axis and press NEXT."
             }
 
             CalibrationStep.ACCEL_Z_POS -> {
-
-                currentStep =
-                    CalibrationStep.ACCEL_Z_NEG
-
-                instructionText =
-                    "Place phone on its -Z-axis and press NEXT."
+                currentStep = CalibrationStep.ACCEL_Z_NEG
+                instructionText = "Place phone on its -Z-axis and press NEXT."
             }
 
             CalibrationStep.ACCEL_Z_NEG -> {
-
                 computeAccelerometerCalibration()
-                currentStep =
-                    CalibrationStep.MAGNETOMETER_COLLECTING
+                currentStep = CalibrationStep.MAGNETOMETER_COLLECTING
 
                 startMagnetometerCalibration()
-                instructionText =
-                    "Rotate phone in all directions."
+                instructionText = "Rotate phone in all directions."
             }
 
             else -> {}
@@ -290,7 +265,6 @@ class CalibrationManager {
     }
 
     private fun computeAccelerometerCalibration() {
-
         if (
             accelXPos == null ||
             accelXNeg == null ||
