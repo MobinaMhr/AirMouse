@@ -50,7 +50,7 @@ class MainActivity : ComponentActivity(), SensorEventListener {
 
     private var gyroText by mutableStateOf("Gyroscope: waiting...")
     private var calibrationText by mutableStateOf("Calibration: not set")
-    private var clickText by mutableStateOf("Click: not detected")
+    private var clicked by mutableStateOf(false)
     private var scrollText by mutableStateOf("Scroll: none")
 
     private var lastClickTime = 0L
@@ -86,7 +86,7 @@ class MainActivity : ComponentActivity(), SensorEventListener {
                 AirMouseScreen(
                     cursorX = cursorX,
                     cursorY = cursorY,
-
+                    clicked = clicked,
                     calibrationStatus =
                         calibrationManager.status,
 
@@ -261,6 +261,7 @@ class MainActivity : ComponentActivity(), SensorEventListener {
         cursorX -= deltaPitch * sensitivity
         cursorY -= deltaYaw * sensitivity
 
+        detectClick(theta.y)
     }
     private fun sendUdp(message: String) {
         thread {
@@ -291,10 +292,10 @@ class MainActivity : ComponentActivity(), SensorEventListener {
 
         if (abs(correctedY) > clickThreshold && now - lastClickTime > clickCooldownMs) {
             lastClickTime = now
-            clickText = "Click detected!"
+            clicked = true
             sendUdp("CLICK")
         } else if (now - lastClickTime > clickCooldownMs) {
-            clickText = "Click: not detected"
+            clicked = false
         }
     }
 

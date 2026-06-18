@@ -415,7 +415,6 @@ class CalibrationManager {
                 scaleZ
             )
 
-
         currentStep =
             CalibrationStep.FINISHED
 

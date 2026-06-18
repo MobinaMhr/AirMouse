@@ -24,6 +24,7 @@ import com.example.airmouse.ui.theme.SecondaryColor
 fun AirMouseScreen(
     cursorX: Float,
     cursorY: Float,
+    clicked: Boolean,
     calibrationStatus : CalibrationStatus,
     calibrationInstruction: String,
     showNextButton: Boolean,
@@ -45,13 +46,13 @@ fun AirMouseScreen(
         ) {
             Header()
             
-//            Spacer(Modifier.height(40.dp))
+            Spacer(Modifier.height(15.dp))
 
             CursorBox(cursorX, cursorY)
 
-//            Spacer(Modifier.height(25.dp))
+            Spacer(Modifier.height(15.dp))
             
-            ClickStatusBadge(false)
+            ClickStatusBadge(clicked)
 
             CalibrationPanel(
                 status = calibrationStatus,
