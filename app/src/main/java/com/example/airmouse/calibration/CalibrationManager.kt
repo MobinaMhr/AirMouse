@@ -23,7 +23,13 @@ class CalibrationManager {
         private set
 
     fun getBarProgress(): Float {
-        return gyroCount / 500f;
+        if (currentStep == CalibrationStep.GYRO_COLLECTING) {
+            return gyroCount / 500f;
+        }
+        if (currentStep == CalibrationStep.MAGNETOMETER_COLLECTING) {
+            return magSampleCount / 2000f;
+        }
+        return 0f;
     }
 
     private var gyroCount = 0
