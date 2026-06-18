@@ -257,11 +257,17 @@ class MainActivity : ComponentActivity(), SensorEventListener {
         previousYaw = theta.x
         previousPitch = theta.z
 
-        cursorX -= deltaPitch * sensitivity
-        cursorY -= deltaYaw * sensitivity
+        val threshold = 0.05f
+        val magnitude = sqrt(deltaPitch * deltaPitch + deltaYaw * deltaYaw)
+
+        if (magnitude < threshold) {
+            cursorX -= deltaPitch * sensitivity
+            cursorY -= deltaYaw * sensitivity
+        }
 
         detectClick(theta.y)
     }
+
     private fun sendUdp(message: String) {
         thread {
             try {
