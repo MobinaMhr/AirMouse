@@ -33,7 +33,7 @@ fun AirMouseScreen(
     onCalibrateClicked: () -> Unit,
     onStartClicked: () -> Unit,
     onNextClicked: () -> Unit,
-    accelerometerSamplesPrinter : AccelerometerCalibrationLogger,
+    accelerometerSample : Vector3,
     gyroSample: Vector3
 ){
     Box(
@@ -97,7 +97,7 @@ fun AirMouseScreen(
 
             DebugPanel(
                 gyroSample,
-                accelerometerSamplesPrinter,
+                accelerometerSample,
                 cursorX,
                 cursorY
             )

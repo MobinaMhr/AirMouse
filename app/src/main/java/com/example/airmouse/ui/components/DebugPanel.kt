@@ -18,7 +18,7 @@ import kotlin.math.roundToInt
 @Composable
 fun DebugPanel(
     gyroSample: Vector3,
-    accelerometerSamples : AccelerometerCalibrationLogger,
+    accelerometerSample : Vector3,
     cursorX: Float,
     cursorY: Float
 ) {
@@ -30,8 +30,7 @@ fun DebugPanel(
     ) {
         Text(text = "Mouse position: ${cursorX.roundToInt()} ${cursorY.roundToInt()}",
             color = Color.Gray)
-        Text(text = "position : ${accelerometerSamples.posState}", color = Color.Gray)
         Text(text = "Gyro(x, y, z): % .2f, % .2f, % .2f".format(gyroSample.x, gyroSample.y, gyroSample.z), color = Color.Gray)
-        Text(text = "Accel(x, y, z): % .2f, % .2f, % .2f".format(accelerometerSamples.x, accelerometerSamples.y, accelerometerSamples.z), color = Color.Gray)
+        Text(text = "Accel(x, y, z): % .2f, % .2f, % .2f".format(accelerometerSample.x, accelerometerSample.y, accelerometerSample.z), color = Color.Gray)
     }
 }
