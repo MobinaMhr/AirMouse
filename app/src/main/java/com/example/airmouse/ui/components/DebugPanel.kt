@@ -27,8 +27,6 @@ fun DebugPanel(accelerometerSamples : AccelerometerCalibrationLogger,
         Text(text = "Mouse position: ${cursorX.roundToInt()} ${cursorY.roundToInt()}",
             color = Color.Gray)
         Text(text = "position : ${accelerometerSamples.posState}", color = Color.Gray)
-        Text(text = "acceleration along x-axis : ${accelerometerSamples.x}", color = Color.Gray)
-        Text(text = "acceleration along y-axis : ${accelerometerSamples.y}", color = Color.Gray)
-        Text(text = "acceleration along z-axis : ${accelerometerSamples.z}", color = Color.Gray)
+        Text(text = "Accel(x, y, z): %.2f, %.2f, %.2f".format(accelerometerSamples.x, accelerometerSamples.y, accelerometerSamples.z), color = Color.Gray)
     }
 }
