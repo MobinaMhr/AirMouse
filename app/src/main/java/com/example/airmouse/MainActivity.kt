@@ -93,7 +93,7 @@ class MainActivity : ComponentActivity(), SensorEventListener {
                     calibrationInstruction =
                         calibrationManager.instructionText,
                     showNextButton = calibrationManager.shouldShowNextButton(),
-
+                    barProgress = calibrationManager.getBarProgress(),
                     onCalibrateClicked = {
                         calibrationManager.startCalibration()
                     },

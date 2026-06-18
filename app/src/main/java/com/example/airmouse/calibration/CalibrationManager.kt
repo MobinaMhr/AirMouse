@@ -22,6 +22,9 @@ class CalibrationManager {
     )
         private set
 
+    fun getBarProgress(): Float {
+        return gyroCount / 500f;
+    }
 
     private var gyroCount = 0
     private var gyroSumX = 0f
