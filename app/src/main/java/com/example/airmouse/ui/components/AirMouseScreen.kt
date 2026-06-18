@@ -27,6 +27,7 @@ fun AirMouseScreen(
     calibrationStatus : CalibrationStatus,
     calibrationInstruction: String,
     showNextButton: Boolean,
+    barProgress: Float,
     onCalibrateClicked: () -> Unit,
     onNextClicked: () -> Unit,
     accelerometerSamplesPrinter : AccelerometerCalibrationLogger
@@ -85,13 +86,12 @@ fun AirMouseScreen(
                     "NEXT",
                     SecondaryColor
                 )
+            } else {
+                ProgressBar(barProgress)
             }
+            Spacer(Modifier.height(25.dp))
 
-//            Spacer(Modifier.height(12.dp))
-
-//            Spacer(Modifier.height(25.dp))
-
-            DebugPanel(accelerometerSamplesPrinter)
+            DebugPanel(accelerometerSamplesPrinter,cursorX, cursorY)
         }
     }
 }
