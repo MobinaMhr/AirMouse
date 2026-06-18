@@ -29,6 +29,7 @@ fun AirMouseScreen(
     showNextButton: Boolean,
     barProgress: Float,
     onCalibrateClicked: () -> Unit,
+    onStartClicked: () -> Unit,
     onNextClicked: () -> Unit,
     accelerometerSamplesPrinter : AccelerometerCalibrationLogger
 ){
@@ -65,7 +66,7 @@ fun AirMouseScreen(
             ) {
 
                 Button(
-                    { println("Button clicked") },
+                    onStartClicked,
                     "START MOUSE",
                     PrimaryColor
                 )

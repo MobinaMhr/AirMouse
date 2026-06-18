@@ -97,6 +97,10 @@ class MainActivity : ComponentActivity(), SensorEventListener {
                     onCalibrateClicked = {
                         calibrationManager.startCalibration()
                     },
+                    onStartClicked =  {
+                        cursorX = 0f
+                        cursorY = 0f
+                    },
                     onNextClicked = {
                         calibrationManager.onNextPressed()
                     },
