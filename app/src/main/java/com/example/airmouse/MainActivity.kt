@@ -42,8 +42,8 @@ class MainActivity : ComponentActivity(), SensorEventListener {
     private var magnetometer: Sensor? = null
 
 
-    private var cursorX by mutableStateOf(0f)
-    private var cursorY by mutableStateOf(0f)
+    private var cursorX by mutableFloatStateOf(0f)
+    private var cursorY by mutableFloatStateOf(0f)
     private var clicked by mutableStateOf(false)
     private var scrollText by mutableStateOf("Scroll: none")
 
