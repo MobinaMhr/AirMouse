@@ -48,7 +48,7 @@ class MainActivity : ComponentActivity(), SensorEventListener {
 
     private val sensitivity = 500f
 
-    private val clickThreshold = 0.5f
+    private val clickThreshold = 0.35f
 
     private val scrollThreshold = 2.0f
 
