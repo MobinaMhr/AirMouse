@@ -24,11 +24,6 @@ import kotlin.math.sqrt
 
 class MainActivity : ComponentActivity(), SensorEventListener {
 
-    private var smoothX = 0f
-    private var smoothZ = 0f
-
-    private val smoothingFactor = 0.2f
-    private val strongDeadZone = 0.12f
 
     private val complementaryFilter = ComplementaryFilter()
 
@@ -52,16 +47,13 @@ class MainActivity : ComponentActivity(), SensorEventListener {
     private var lastScrollTime = 0L
 
     private val sensitivity = 500f
-    private val deadZone = 0.03f
 
     private val clickThreshold = 1.0f
     private val clickCooldownMs = 700L
 
     private val scrollThreshold = 2.0f
-//    private val scrollThreshold = 1.0f
-//    private val scrollThreshold = 0.4f
+
     private val scrollCooldownMs = 1000L
-//    private val scrollDisplayCooldownMs = 700L
 
     private var previousTheta = Vector3()
 
