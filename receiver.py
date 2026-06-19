@@ -15,7 +15,7 @@ center_y = screen_h / 2
 last_x, last_y = 0.0, 0.0
 alpha = 0.7
 
-sensitivity = 3
+sensitivity = 2
 
 print(f"UDP Server running on port {PORT}")
 
@@ -43,7 +43,7 @@ while True:
 
         elif action == "scroll-up":
             pyautogui.scroll(10)
-        
+
         elif action == "scroll-down":
             pyautogui.scroll(-10)
 
