@@ -41,8 +41,11 @@ while True:
 
             pyautogui.moveTo(screen_x, screen_y)
 
-        elif action == "scroll":
-            pyautogui.scroll(msg.get("amount", 0))
+        elif action == "scroll-up":
+            pyautogui.scroll(10)
+        
+        elif action == "scroll-down":
+            pyautogui.scroll(-10)
 
         elif action == "click":
             pyautogui.click()
