@@ -30,8 +30,7 @@ class MainActivity : ComponentActivity(), SensorEventListener {
 
     private val complementaryFilter = ComplementaryFilter()
 
-    private val serverIp = "192.168.1.101"
-//    private val serverIp = "10.0.2.2"
+    private var serverIp = "192.168.1.101"
     private val serverPort = 8765
 
     private val calibrationManager = CalibrationManager()
@@ -100,7 +99,10 @@ class MainActivity : ComponentActivity(), SensorEventListener {
                         calibrationManager.onNextPressed()
                     },
                     accelerometerSample = a,
-                    gyroSample = g
+                    gyroSample = g,
+                    onIpChange = { ip ->
+                        serverIp = ip
+                    }
                 )
             }
         }
@@ -110,9 +112,10 @@ class MainActivity : ComponentActivity(), SensorEventListener {
         thread(start = true) {
             try {
                 val socket = DatagramSocket()
-                val address = InetAddress.getByName(serverIp)
 
                 while (true) {
+                    val address = InetAddress.getByName(serverIp)
+
                     val message = udpQueue.takeFirst()
 
                     val data = message.toByteArray()
