@@ -40,8 +40,9 @@ class MainActivity : ComponentActivity(), SensorEventListener {
     private var gyroscope: Sensor? = null
     private var accelerometer: Sensor? = null
     private var magnetometer: Sensor? = null
-
-
+    private var a = Vector3();
+    private var g = Vector3();
+    private var m = Vector3();
     private var cursorX by mutableFloatStateOf(0f)
     private var cursorY by mutableFloatStateOf(0f)
     private var clicked by mutableStateOf(false)
@@ -130,10 +131,6 @@ class MainActivity : ComponentActivity(), SensorEventListener {
         super.onPause()
         sensorManager.unregisterListener(this)
     }
-
-    private var a = Vector3();
-    private var g = Vector3();
-    private var m = Vector3();
 
     override fun onSensorChanged(event: SensorEvent?) {
         if (event == null) return
