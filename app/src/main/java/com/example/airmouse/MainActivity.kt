@@ -140,9 +140,6 @@ class MainActivity : ComponentActivity(), SensorEventListener {
         sensorManager.unregisterListener(this)
     }
 
-    private var previousYaw = 0f
-    private var previousPitch = 0f
-
     private var a = Vector3();
     private var g = Vector3();
     private var m = Vector3();
@@ -214,13 +211,10 @@ class MainActivity : ComponentActivity(), SensorEventListener {
 
         complementaryFilter.update(event.timestamp, a, m, g)
 
-        val theta = complementaryFilter.getTheta()
+        val deltaTheta = complementaryFilter.getDeltaTheta()
 
-        val deltaYaw = theta.x - previousYaw
-        val deltaPitch = theta.z - previousPitch
-
-        previousYaw = theta.x
-        previousPitch = theta.z
+        val deltaYaw = deltaTheta.x
+        val deltaPitch = deltaTheta.z
 
         val threshold = 0.05f
         val magnitude = sqrt(deltaPitch * deltaPitch + deltaYaw * deltaYaw)
@@ -230,7 +224,7 @@ class MainActivity : ComponentActivity(), SensorEventListener {
             cursorY -= deltaYaw * sensitivity
         }
 
-        detectClick(theta.y)
+//        detectClick(deltaTheta.y)
     }
 
     private fun sendUdp(message: String) {
