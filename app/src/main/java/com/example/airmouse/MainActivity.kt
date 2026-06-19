@@ -58,6 +58,8 @@ class MainActivity : ComponentActivity(), SensorEventListener {
     private val scrollThreshold = 0.7f
     private val scrollCooldownMs = 120L
 
+    private var previousTheta = Vector3()
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
@@ -197,9 +199,10 @@ class MainActivity : ComponentActivity(), SensorEventListener {
             }
         }
 
-        complementaryFilter.update(event.timestamp, a, m, g)
+        val theta = complementaryFilter.update(event.timestamp, a, m, g)
 
-        val deltaTheta = complementaryFilter.getDeltaTheta()
+        val deltaTheta = theta - previousTheta
+        previousTheta = theta
 
         val deltaYaw = deltaTheta.x
         val deltaPitch = deltaTheta.z

@@ -11,10 +11,8 @@ class ComplementaryFilter {
     private var lastTimestamp = 0L
     private var thetaA = Vector3();
     private var thetaW = Vector3();
-    private var theta = Vector3();
-    private var previousTheta = Vector3();
 
-    fun update(timestamp: Long, a: Vector3, m: Vector3, g: Vector3) {
+    fun update(timestamp: Long, a: Vector3, m: Vector3, g: Vector3): Vector3 {
         val dt = if (lastTimestamp == 0L) {
             0.01f
         } else {
@@ -39,11 +37,6 @@ class ComplementaryFilter {
 
         thetaW += g * dt
 
-        previousTheta = theta
-        theta = thetaW * alpha +  thetaA * (1f - alpha)
-    }
-
-    fun getDeltaTheta(): Vector3 {
-        return theta - previousTheta
+        return thetaW * alpha +  thetaA * (1f - alpha)
     }
 }
