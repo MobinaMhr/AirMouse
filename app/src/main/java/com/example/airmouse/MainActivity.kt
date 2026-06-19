@@ -15,13 +15,11 @@ import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.runtime.*
 import com.example.airmouse.calibration.CalibrationManager
+import com.example.airmouse.fusion.ComplementaryFilter
 import com.example.airmouse.ui.Vector3
 import com.example.airmouse.ui.components.AirMouseScreen
 import com.example.airmouse.ui.theme.AirMouseTheme
 import kotlin.math.abs
-import kotlin.math.atan2
-import kotlin.math.cos
-import kotlin.math.sin
 import kotlin.math.sqrt
 
 class MainActivity : ComponentActivity(), SensorEventListener {
@@ -30,10 +28,9 @@ class MainActivity : ComponentActivity(), SensorEventListener {
     private var smoothZ = 0f
 
     private val smoothingFactor = 0.2f
-//     private val smoothingFactor = 0.35f
-     private val strongDeadZone = 0.12f
-//    private val strongDeadZone = 0.08f
+    private val strongDeadZone = 0.12f
 
+    private val complementaryFilter = ComplementaryFilter()
 
     private val serverIp = "192.168.1.5"
     private val serverPort = 5005
@@ -43,13 +40,11 @@ class MainActivity : ComponentActivity(), SensorEventListener {
     private var gyroscope: Sensor? = null
     private var accelerometer: Sensor? = null
     private var magnetometer: Sensor? = null
-
-
-    private var cursorX by mutableStateOf(0f)
-    private var cursorY by mutableStateOf(0f)
-
-    private var gyroText by mutableStateOf("Gyroscope: waiting...")
-    private var calibrationText by mutableStateOf("Calibration: not set")
+    private var a = Vector3();
+    private var g = Vector3();
+    private var m = Vector3();
+    private var cursorX by mutableFloatStateOf(0f)
+    private var cursorY by mutableFloatStateOf(0f)
     private var clicked by mutableStateOf(false)
     private var scrollText by mutableStateOf("Scroll: none")
 
@@ -67,6 +62,8 @@ class MainActivity : ComponentActivity(), SensorEventListener {
 //    private val scrollThreshold = 0.4f
     private val scrollCooldownMs = 1000L
 //    private val scrollDisplayCooldownMs = 700L
+
+    private var previousTheta = Vector3()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -143,49 +140,6 @@ class MainActivity : ComponentActivity(), SensorEventListener {
         sensorManager.unregisterListener(this)
     }
 
-
-    private val alpha = 0.98f
-
-    private var lastTimestamp = 0L
-    private var previousYaw = 0f
-    private var previousPitch = 0f
-
-    private var a = Vector3();
-    private var g = Vector3();
-    private var m = Vector3();
-
-    private var thetaA = Vector3();
-    private var thetaW = Vector3();
-    private var theta = Vector3();
-
-    private fun updateComplementary(timestamp: Long) {
-        val dt = if (lastTimestamp == 0L) {
-            0.01f
-        } else {
-            (timestamp - lastTimestamp) * 1e-9f
-        }
-
-        lastTimestamp = timestamp
-
-        thetaA.x = atan2(a.y, a.z)
-        thetaA.y = atan2(-a.x,sqrt(a.y * a.y + a.z * a.z))
-
-        val bx =
-            m.x * cos(thetaA.x) +
-            m.y * sin(thetaA.x) * sin(thetaA.y) +
-            m.z * sin(thetaA.x) * cos(thetaA.y)
-
-        val by =
-            m.y * cos(thetaA.y) -
-            m.z * sin(thetaA.y)
-
-        thetaA.z = atan2(-by, bx)
-
-        thetaW += g * dt
-
-        theta = thetaW * alpha +  thetaA * (1f - alpha)
-    }
-
     override fun onSensorChanged(event: SensorEvent?) {
         if (event == null) return
 
@@ -251,13 +205,13 @@ class MainActivity : ComponentActivity(), SensorEventListener {
             }
         }
 
-        updateComplementary(event.timestamp)
+        val theta = complementaryFilter.update(event.timestamp, a, m, g)
 
-        val deltaYaw = theta.x - previousYaw
-        val deltaPitch = theta.z - previousPitch
+        val deltaTheta = theta - previousTheta
+        previousTheta = theta
 
-        previousYaw = theta.x
-        previousPitch = theta.z
+        val deltaYaw = deltaTheta.x
+        val deltaPitch = deltaTheta.z
 
         val threshold = 0.05f
         val magnitude = sqrt(deltaPitch * deltaPitch + deltaYaw * deltaYaw)

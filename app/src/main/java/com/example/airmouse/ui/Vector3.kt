@@ -13,6 +13,14 @@ data class Vector3 (
         )
     }
 
+    operator fun minus(other: Vector3): Vector3 {
+        return Vector3(
+            x - other.x,
+            y - other.y,
+            z - other.z
+        )
+    }
+
     operator fun times(scalar: Float): Vector3 {
         return Vector3(
             x * scalar,
