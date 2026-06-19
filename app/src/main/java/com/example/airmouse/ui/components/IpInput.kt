@@ -23,7 +23,6 @@ fun IpInput(
 
     Column(
         modifier = Modifier
-            .fillMaxSize()
             .padding(16.dp),
         verticalArrangement = Arrangement.Center
     ) {
@@ -48,9 +47,5 @@ fun IpInput(
             singleLine = true,
             modifier = Modifier.fillMaxWidth()
         )
-
-        Spacer(modifier = Modifier.height(12.dp))
-
-        Text(text = "Current IP: ${ipState.value}")
     }
 }
