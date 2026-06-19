@@ -28,9 +28,7 @@ class MainActivity : ComponentActivity(), SensorEventListener {
     private var smoothZ = 0f
 
     private val smoothingFactor = 0.2f
-//     private val smoothingFactor = 0.35f
-     private val strongDeadZone = 0.12f
-//    private val strongDeadZone = 0.08f
+    private val strongDeadZone = 0.12f
 
     private val complementaryFilter = ComplementaryFilter()
 
@@ -46,9 +44,6 @@ class MainActivity : ComponentActivity(), SensorEventListener {
 
     private var cursorX by mutableStateOf(0f)
     private var cursorY by mutableStateOf(0f)
-
-    private var gyroText by mutableStateOf("Gyroscope: waiting...")
-    private var calibrationText by mutableStateOf("Calibration: not set")
     private var clicked by mutableStateOf(false)
     private var scrollText by mutableStateOf("Scroll: none")
 
@@ -56,14 +51,10 @@ class MainActivity : ComponentActivity(), SensorEventListener {
     private var lastScrollTime = 0L
 
     private val sensitivity = 500f
-    private val deadZone = 0.03f
-
     private val clickThreshold = 3.0f
     private val clickCooldownMs = 700L
 
     private val scrollThreshold = 0.7f
-//    private val scrollThreshold = 1.0f
-//    private val scrollThreshold = 0.4f
     private val scrollCooldownMs = 120L
 
     override fun onCreate(savedInstanceState: Bundle?) {
