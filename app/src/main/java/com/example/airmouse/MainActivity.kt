@@ -46,13 +46,11 @@ class MainActivity : ComponentActivity(), SensorEventListener {
     private var clicked by mutableStateOf(false)
     private var scrollText by mutableStateOf("Scroll: none")
 
-    private var lastClickTime = 0L
     private var lastScrollTime = 0L
 
     private val sensitivity = 500f
 
-    private val clickThreshold = 1.0f
-    private val clickCooldownMs = 700L
+    private val clickThreshold = 0.5f
 
     private val scrollThreshold = 2.0f
 
@@ -285,13 +283,15 @@ class MainActivity : ComponentActivity(), SensorEventListener {
 
 
     private fun detectClick(correctedY: Float) {
-        val now = System.currentTimeMillis()
-
         if (correctedY < -clickThreshold) {
-            lastClickTime = now
-            clicked = true
-            sendUdpHighPriority("CLICK")
-        } else if (now - lastClickTime < clickCooldownMs) {
+            if  (!clicked) {
+                clicked = true
+                val json = JSONObject().apply {
+                    put("action", "click")
+                }
+                sendUdpHighPriority(json.toString())
+            }
+        } else {
             clicked = false
         }
     }
