@@ -21,7 +21,7 @@ import com.example.airmouse.ui.components.AirMouseScreen
 import com.example.airmouse.ui.theme.AirMouseTheme
 import kotlin.math.abs
 import kotlin.math.sqrt
-import java.util.concurrent.LinkedBlockingQueue
+import java.util.concurrent.LinkedBlockingDeque
 
 class MainActivity : ComponentActivity(), SensorEventListener {
 
@@ -58,7 +58,7 @@ class MainActivity : ComponentActivity(), SensorEventListener {
 
     private var previousTheta = Vector3()
 
-    private val udpQueue = LinkedBlockingQueue<String>()
+    private val udpQueue = LinkedBlockingDeque<String>()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -112,7 +112,8 @@ class MainActivity : ComponentActivity(), SensorEventListener {
                 val address = InetAddress.getByName(serverIp)
 
                 while (true) {
-                    val message = udpQueue.take()
+                    val message = udpQueue.takeFirst()
+
                     val data = message.toByteArray()
 
                     val packet = DatagramPacket(
@@ -130,6 +131,7 @@ class MainActivity : ComponentActivity(), SensorEventListener {
             }
         }
     }
+
 
     override fun onResume() {
         super.onResume()
@@ -250,8 +252,13 @@ class MainActivity : ComponentActivity(), SensorEventListener {
     }
 
     private fun sendUdp(message: String) {
-        udpQueue.offer(message)
+        udpQueue.offerLast(message)
     }
+
+    private fun sendUdpHighPriority(message: String) {
+        udpQueue.offerFirst(message)
+    }
+
 
 
     private fun detectClick(correctedY: Float) {
@@ -260,7 +267,7 @@ class MainActivity : ComponentActivity(), SensorEventListener {
         if (correctedY < -clickThreshold) {
             lastClickTime = now
             clicked = true
-            sendUdp("CLICK")
+            sendUdpHighPriority("CLICK")
         } else if (now - lastClickTime < clickCooldownMs) {
             clicked = false
         }
