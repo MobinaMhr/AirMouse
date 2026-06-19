@@ -21,6 +21,7 @@ import com.example.airmouse.ui.components.AirMouseScreen
 import com.example.airmouse.ui.theme.AirMouseTheme
 import kotlin.math.abs
 import kotlin.math.sqrt
+import java.util.concurrent.LinkedBlockingQueue
 
 class MainActivity : ComponentActivity(), SensorEventListener {
 
@@ -57,6 +58,8 @@ class MainActivity : ComponentActivity(), SensorEventListener {
 
     private var previousTheta = Vector3()
 
+    private val udpQueue = LinkedBlockingQueue<String>()
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
@@ -70,6 +73,8 @@ class MainActivity : ComponentActivity(), SensorEventListener {
         magnetometer = sensorManager.getDefaultSensor(
             Sensor.TYPE_MAGNETIC_FIELD
         )
+        startUdpSender()
+
         enableEdgeToEdge()
         setContent {
             AirMouseTheme {
@@ -96,6 +101,32 @@ class MainActivity : ComponentActivity(), SensorEventListener {
                     accelerometerSample = a,
                     gyroSample = g
                 )
+            }
+        }
+    }
+
+    private fun startUdpSender() {
+        thread(start = true) {
+            try {
+                val socket = DatagramSocket()
+                val address = InetAddress.getByName(serverIp)
+
+                while (true) {
+                    val message = udpQueue.take()
+                    val data = message.toByteArray()
+
+                    val packet = DatagramPacket(
+                        data,
+                        data.size,
+                        address,
+                        serverPort
+                    )
+
+                    socket.send(packet)
+                }
+
+            } catch (e: Exception) {
+                e.printStackTrace()
             }
         }
     }
@@ -211,6 +242,7 @@ class MainActivity : ComponentActivity(), SensorEventListener {
         if (magnitude < threshold) {
             cursorX -= deltaPitch * sensitivity
             cursorY -= deltaYaw * sensitivity
+            sendUdp("X : $cursorX, Y : $cursorY")
         }
 
         detectClick(theta.y)
@@ -218,28 +250,9 @@ class MainActivity : ComponentActivity(), SensorEventListener {
     }
 
     private fun sendUdp(message: String) {
-        thread {
-            try {
-                val socket = DatagramSocket()
-                val address = InetAddress.getByName(serverIp)
-
-                val data = message.toByteArray()
-
-                val packet = DatagramPacket(
-                    data,
-                    data.size,
-                    address,
-                    serverPort
-                )
-
-                socket.send(packet)
-                socket.close()
-
-            } catch (e: Exception) {
-                e.printStackTrace()
-            }
-        }
+        udpQueue.offer(message)
     }
+
 
     private fun detectClick(correctedY: Float) {
         val now = System.currentTimeMillis()
