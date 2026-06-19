@@ -1,5 +1,6 @@
 package com.example.airmouse.ui.components
 
+import IpInput
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -35,7 +36,8 @@ fun AirMouseScreen(
     onStartClicked: () -> Unit,
     onNextClicked: () -> Unit,
     accelerometerSample : Vector3,
-    gyroSample: Vector3
+    gyroSample: Vector3,
+    onIpChange: (String) -> Unit = {}
 ){
     Box(
         modifier = Modifier
@@ -106,6 +108,8 @@ fun AirMouseScreen(
                 cursorX,
                 cursorY
             )
+
+            IpInput(onIpChange)
         }
     }
 }
