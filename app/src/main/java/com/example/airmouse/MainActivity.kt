@@ -19,6 +19,7 @@ import com.example.airmouse.fusion.ComplementaryFilter
 import com.example.airmouse.ui.Vector3
 import com.example.airmouse.ui.components.AirMouseScreen
 import com.example.airmouse.ui.theme.AirMouseTheme
+import org.json.JSONObject
 import kotlin.math.abs
 import kotlin.math.sqrt
 import java.util.concurrent.LinkedBlockingDeque
@@ -28,8 +29,9 @@ class MainActivity : ComponentActivity(), SensorEventListener {
 
     private val complementaryFilter = ComplementaryFilter()
 
-    private val serverIp = "192.168.1.5"
-    private val serverPort = 5005
+    private val serverIp = "192.168.1.101"
+//    private val serverIp = "10.0.2.2"
+    private val serverPort = 8765
 
     private val calibrationManager = CalibrationManager()
     private lateinit var sensorManager: SensorManager
@@ -244,13 +246,34 @@ class MainActivity : ComponentActivity(), SensorEventListener {
         if (magnitude < threshold) {
             cursorX -= deltaPitch * sensitivity
             cursorY -= deltaYaw * sensitivity
-            sendUdp("X : $cursorX, Y : $cursorY")
+
+            sendCursorPosition()
         }
 
         detectClick(theta.y)
         detectScroll(a.y)
     }
 
+    private var lastSendTime = 0L
+    private val sendInterval = 128L
+
+    private fun sendCursorPosition() {
+        val now = System.currentTimeMillis()
+
+        if (now - lastSendTime < sendInterval) {
+            return
+        }
+
+        lastSendTime = now
+
+        val json = JSONObject().apply {
+            put("action", "move")
+            put("x", cursorX)
+            put("y", cursorY)
+        }
+
+        sendUdp(json.toString())
+    }
     private fun sendUdp(message: String) {
         udpQueue.offerLast(message)
     }
