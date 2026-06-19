@@ -62,10 +62,11 @@ class MainActivity : ComponentActivity(), SensorEventListener {
     private val clickThreshold = 1.0f
     private val clickCooldownMs = 700L
 
-    private val scrollThreshold = 0.7f
+    private val scrollThreshold = 2.0f
 //    private val scrollThreshold = 1.0f
 //    private val scrollThreshold = 0.4f
-    private val scrollCooldownMs = 120L
+    private val scrollCooldownMs = 1000L
+//    private val scrollDisplayCooldownMs = 700L
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -87,6 +88,7 @@ class MainActivity : ComponentActivity(), SensorEventListener {
                     cursorX = cursorX,
                     cursorY = cursorY,
                     clicked = clicked,
+                    scrollText = scrollText,
                     calibrationStatus = calibrationManager.status,
                     calibrationInstruction =
                         calibrationManager.instructionText,
@@ -266,6 +268,7 @@ class MainActivity : ComponentActivity(), SensorEventListener {
         }
 
         detectClick(theta.y)
+        detectScroll(a.y)
     }
 
     private fun sendUdp(message: String) {
@@ -304,27 +307,22 @@ class MainActivity : ComponentActivity(), SensorEventListener {
         }
     }
 
-//    private fun detectScroll(accelY: Float) {
-//        val now = System.currentTimeMillis()
-//
-//        if (
-//            abs(correctedY) > scrollThreshold &&
-//            abs(correctedY) < clickThreshold &&
-//            now - lastScrollTime > scrollCooldownMs
-//        ) {
-//            lastScrollTime = now
-//
-//            scrollText = if (correctedY > 0) {
-//                sendUdp("SCROLL_UP")
-//                "Scroll: UP"
-//            } else {
-//                sendUdp("SCROLL_DOWN")
-//                "Scroll: DOWN"
-//            }
-//        } else if (now - lastScrollTime > 500L) {
-//            scrollText = "Scroll: none"
-//        }
-//    }
+    private fun detectScroll(accelY : Float){
+        val now = System.currentTimeMillis()
+        if(abs(accelY) > scrollThreshold && (now - lastScrollTime > scrollCooldownMs)){
+            lastScrollTime = now
+            scrollText = if(accelY > 0){
+                sendUdp("SCROLL_UP")
+                "Scroll: UP"
+            }else{
+                sendUdp("SCROLL_UP")
+                "Scroll: DOWN"
+            }
+        }else if (now - lastScrollTime > scrollCooldownMs){
+            scrollText = "Scroll: none"
+        }
+    }
+
 
     override fun onAccuracyChanged(sensor: Sensor?, accuracy: Int) {}
 }

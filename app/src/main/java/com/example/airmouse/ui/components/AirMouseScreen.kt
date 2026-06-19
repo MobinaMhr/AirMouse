@@ -26,6 +26,7 @@ fun AirMouseScreen(
     cursorX: Float,
     cursorY: Float,
     clicked: Boolean,
+    scrollText : String,
     calibrationStatus : CalibrationStatus,
     calibrationInstruction: String,
     showNextButton: Boolean,
@@ -55,6 +56,10 @@ fun AirMouseScreen(
             Spacer(Modifier.height(15.dp))
             
             ClickStatusBadge(clicked)
+
+            Spacer(Modifier.height(15.dp))
+
+            ScrollStatusBadge(scrollText)
 
             CalibrationPanel(
                 status = calibrationStatus,
