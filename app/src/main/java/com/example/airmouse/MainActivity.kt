@@ -23,6 +23,7 @@ import org.json.JSONObject
 import kotlin.math.abs
 import kotlin.math.sqrt
 import java.util.concurrent.LinkedBlockingDeque
+import kotlin.math.sin
 
 class MainActivity : ComponentActivity(), SensorEventListener {
 
@@ -249,7 +250,7 @@ class MainActivity : ComponentActivity(), SensorEventListener {
         }
 
         detectClick(theta.y)
-        detectScroll(a.y)
+        detectScroll(a.y, theta.x)
     }
 
     private var lastSendTime = 0L
@@ -296,18 +297,29 @@ class MainActivity : ComponentActivity(), SensorEventListener {
         }
     }
 
-    private fun detectScroll(accelY : Float){
+    private fun detectScroll(accelY: Float, thetaX: Float) {
         val now = System.currentTimeMillis()
-        if(abs(accelY) > scrollThreshold && (now - lastScrollTime > scrollCooldownMs)){
+
+        val gravityY = 9.81f * sin(thetaX)
+
+        val linearAccelY = accelY - gravityY
+
+//        Log.d("linearAccelY", "$linearAccelY")
+
+        if (abs(linearAccelY) > scrollThreshold &&
+            (now - lastScrollTime > scrollCooldownMs)
+        ) {
             lastScrollTime = now
-            scrollText = if(accelY > 0){
+
+            if (linearAccelY > 0) {
                 sendUdp("SCROLL_UP")
-                "Scroll: UP"
-            }else{
-                sendUdp("SCROLL_UP")
-                "Scroll: DOWN"
+                scrollText = "Scroll: UP"
+            } else {
+                sendUdp("SCROLL_DOWN")
+                scrollText = "Scroll: DOWN"
             }
-        }else if (now - lastScrollTime > scrollCooldownMs){
+
+        } else if (now - lastScrollTime > scrollCooldownMs) {
             scrollText = "Scroll: none"
         }
     }
