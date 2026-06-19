@@ -312,10 +312,16 @@ class MainActivity : ComponentActivity(), SensorEventListener {
             lastScrollTime = now
 
             if (linearAccelY > 0) {
-                sendUdp("SCROLL_UP")
+                val json = JSONObject().apply {
+                    put("action", "scroll-up")
+                }
+                sendUdp(json.toString())
                 scrollText = "Scroll: UP"
             } else {
-                sendUdp("SCROLL_DOWN")
+                val json = JSONObject().apply {
+                    put("action", "scroll-down")
+                }
+                sendUdp(json.toString())
                 scrollText = "Scroll: DOWN"
             }
 
