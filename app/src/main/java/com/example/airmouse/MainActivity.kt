@@ -59,7 +59,7 @@ class MainActivity : ComponentActivity(), SensorEventListener {
     private val sensitivity = 500f
     private val deadZone = 0.03f
 
-    private val clickThreshold = 3.0f
+    private val clickThreshold = 1.0f
     private val clickCooldownMs = 700L
 
     private val scrollThreshold = 0.7f
@@ -295,36 +295,36 @@ class MainActivity : ComponentActivity(), SensorEventListener {
     private fun detectClick(correctedY: Float) {
         val now = System.currentTimeMillis()
 
-        if (abs(correctedY) > clickThreshold && now - lastClickTime > clickCooldownMs) {
+        if (correctedY < -clickThreshold) {
             lastClickTime = now
             clicked = true
             sendUdp("CLICK")
-        } else if (now - lastClickTime > clickCooldownMs) {
+        } else if (now - lastClickTime < clickCooldownMs) {
             clicked = false
         }
     }
 
-    private fun detectScroll(correctedY: Float) {
-        val now = System.currentTimeMillis()
-
-        if (
-            abs(correctedY) > scrollThreshold &&
-            abs(correctedY) < clickThreshold &&
-            now - lastScrollTime > scrollCooldownMs
-        ) {
-            lastScrollTime = now
-
-            scrollText = if (correctedY > 0) {
-                sendUdp("SCROLL_UP")
-                "Scroll: UP"
-            } else {
-                sendUdp("SCROLL_DOWN")
-                "Scroll: DOWN"
-            }
-        } else if (now - lastScrollTime > 500L) {
-            scrollText = "Scroll: none"
-        }
-    }
+//    private fun detectScroll(accelY: Float) {
+//        val now = System.currentTimeMillis()
+//
+//        if (
+//            abs(correctedY) > scrollThreshold &&
+//            abs(correctedY) < clickThreshold &&
+//            now - lastScrollTime > scrollCooldownMs
+//        ) {
+//            lastScrollTime = now
+//
+//            scrollText = if (correctedY > 0) {
+//                sendUdp("SCROLL_UP")
+//                "Scroll: UP"
+//            } else {
+//                sendUdp("SCROLL_DOWN")
+//                "Scroll: DOWN"
+//            }
+//        } else if (now - lastScrollTime > 500L) {
+//            scrollText = "Scroll: none"
+//        }
+//    }
 
     override fun onAccuracyChanged(sensor: Sensor?, accuracy: Int) {}
 }
