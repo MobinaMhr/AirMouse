@@ -26,8 +26,6 @@ import java.util.concurrent.LinkedBlockingDeque
 import kotlin.math.sin
 
 class MainActivity : ComponentActivity(), SensorEventListener {
-
-
     private val complementaryFilter = ComplementaryFilter()
 
     private var serverIp = "192.168.1.101"
@@ -188,9 +186,6 @@ class MainActivity : ComponentActivity(), SensorEventListener {
                             z = event.values[2],
                         )
                     )
-//                a.x = event.values[0]
-//                a.y = event.values[1]
-//                a.z = event.values[2]
             }
 
             Sensor.TYPE_GYROSCOPE -> {
@@ -207,10 +202,6 @@ class MainActivity : ComponentActivity(), SensorEventListener {
                         z = event.values[2]
                     )
                 )
-
-//                g.x = event.values[0]
-//                g.y = event.values[1]
-//                g.z = event.values[2]
             }
 
             Sensor.TYPE_MAGNETIC_FIELD -> {
@@ -228,9 +219,6 @@ class MainActivity : ComponentActivity(), SensorEventListener {
                                 z = event.values[2]
                             )
                         )
-//                m.x = event.values[0]
-//                m.y = event.values[1]
-//                m.z = event.values[2]
             }
         }
 
