@@ -64,20 +64,20 @@ fun AirMouseScreen(
             Spacer(Modifier.height(25.dp))
 
             Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween
+                horizontalArrangement = Arrangement.spacedBy(15.dp)
             ) {
-
                 Button(
                     onStartClicked,
                     "START MOUSE",
-                    PrimaryColor
+                    PrimaryColor,
+                    modifier = Modifier.weight(1f)
                 )
 
                 Button(
                     onCalibrateClicked,
                     "CALIBRATE",
-                    SecondaryColor
+                    SecondaryColor,
+                    modifier = Modifier.weight(1f)
                 )
             }
             Spacer(Modifier.height(20.dp))
